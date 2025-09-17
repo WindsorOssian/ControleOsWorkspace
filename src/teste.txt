@@ -1,0 +1,396 @@
+<?php
+
+
+echo $_SERVER['DOCUMENT_ROOT']; // Esse comando mostra aonde está a raiz do projeto
+// echo __FILE__; // Esse comando mostra o caminho completo do arquivo atual, use __FILE__.
+// echo __DIR__; // Esse comando mostra a pasta do arquivo atual, use __DIR__.
+// Alt+Shift+Setap/Baixo duplica, tipo copiar e colar
+// Quando escrever um comando e usar TAB ele completa automaticamente e fecha o comando.
+
+// Tr (Table Row - Linha da Tabela) - Define uma linha dentro da tabela. Dentro dela, colocamos células (<th> ou <td>).
+// Exemplo:
+// <tr>
+//   <td>Item 1</td>
+//   <td>Item 2</td>
+// </tr>
+//
+//
+
+// Th (Table Header - Cabeçalho da Tabela) - Define uma célula de cabeçalho (título da coluna). O texto dentro do <th> geralmente aparece negrito e centralizado por padrão.
+// Precisa possuir a mesma quantidade de td
+// Exemplo:
+// <tr>
+//   <th>Produto</th>
+//   <th>Preço</th>
+// </tr>
+//
+//
+
+// Td (Table Data - Dados da Tabela) - Define uma célula comum da tabela (dados). O conteúdo pode ser texto, imagens, links, etc. (não são colunas, mas sim células dentro das colunas.)
+// As colunas são formadas pelos dados alinhados verticalmente dentro das <td>.
+// Exemplo:
+// <tr>
+//   <td>Celular</td>
+//   <td>R$ 2.000</td>
+// </tr>
+
+// btn-xs   - O btn-xs é uma classe usada em alguns frameworks CSS, como o Bootstrap 3 e o Tailwind CSS, para definir um botão extra pequeno (extra small).
+// Exemplo:
+// <a href="#" class="btn btn-danger btn-xs">Excluir</a>
+
+// No caso
+// <li class="breadcrumb-item"><a href="#">Home</a></li>
+// <li class="breadcrumb-item active">Blank Page</li>
+// Vai aparecer: Home / Blanck Page
+// breadcrumb-item active é igual a / entre os itens
+
+// table = criar tabela organizada
+// table-striped  = escurecer as linhas de uma tabela
+// table-bordered = adiciona linhas entre as colunas verticais
+// table-hover = adiciona sombreamento ao passar o mouse por cima das linhas horizontais(colunas horizontais)
+// Exemplo: <table class="table table-hover table-bordered table-striped">
+
+
+// Sempre a class vc da o nome do próprio arquivo
+// $this para acessar o recurso da própria classe 
+// -> acesso de recursos
+// Sempre que você declarar uma propriedade no private com $, ao acessá-la dentro da classe usando $this->, deve usar exatamente o mesmo nome, mas sem o $.
+
+// A função strip_tags() no PHP remove todas as tags HTML e PHP de uma string. 
+// Atenção: strip_tags() não impede ataques XSS completamente. Para maior segurança, use htmlspecialchars() ou htmlentities().
+
+// Uma classe estatica nao precisa instanciar new
+
+
+// Pode ser feito para retor int e comcatenar para retornar string, o sistema le como ou int ou string pode retornar
+// public function getTipo() : int | string
+//         {
+//             return $this->tipo;
+//         }
+
+// Quando a propriedade só tem o get e nao o set ela é somente leitura
+// Namespace permite que a classe seja usando em outras lugares
+// Tipa ser para trazer segurança ao seu código
+
+// Quando usamos string|null significa que pode ser string ou nulo e funciona outras coisas alem disso
+// 
+//Get e Set Cpf --- Nesse caso tem string antes de $p_cpf significa que o cpf é um texto e não aceitaria outra coisa
+// public function setCpf(string $p_cpf) : void // Set sempre é void
+// {
+//     $this->cpf = Util::TirarCaracteresEspeciais($p_cpf);
+// }
+// public function getCpf() : string
+// {
+//     return $this->cpf;
+// }
+
+
+
+
+// Nesse momento os valores não são recuperados da própria página, em cima na barra de link, no momento são enviados para dataview
+// a view é a página
+
+
+// VO com chave estrangeira precisa do get e set delas, só faz herança quando você tem uma parte de um todo.
+// Tipo funcionárioVO
+
+
+// Diferenças de Cast e função Intval
+// Cast (int):
+// Utiliza a sintaxe (int) para converter um valor diretamente para inteiro. É simples e eficiente para conversões básicas.
+
+// Função intval():
+// Converte o valor para inteiro e, além disso, permite especificar uma base numérica (por exemplo, para converter uma string que representa um número em uma base específica). Isso pode ser útil em casos específicos em que a base é relevante.
+
+
+
+
+// Ocorreu um erro no equipamento dataview, talvez esteja relacionado ao php de anos atrás;
+// o que tentamos e no video mostra:
+// Fizemos um ternário para corrigir (Se ele for vazio então é 0 caso contrario é ele mesmo) $vo->setTipo($_POST['tipo'] == '' ? 0 : $_POST['tipo']);
+// $vo->setModelo((int)$_POST['modelo']); // Correção Cast (int)
+// $vo->setTipo(intval($_POST['tipo']));
+
+// As soluções encontradas:
+// Solução 1
+// Php requerido: PHP 7+
+// $vo->setTipo(isset($_POST['tipo']) ? intval($_POST['tipo']) : 0);
+// Como se lê:
+
+//"Se tipo existir, então converte ele para inteiro; caso contrário, usa 0."
+
+
+// Solução 2
+// Php requerido: PHP 7+
+// $vo->setTipo(intval($_POST['tipo'] ?? 0));        ---(sem precisar de isset()).     
+
+// Como se lê:
+// "Se tipo existir, converte para inteiro; senão, usa 0."
+
+
+// Solução 3
+// $vo->setModelo((int)($_POST['modelo'] ?? 0));      ---(sem precisar de isset()).
+// Como se lê:
+// "Se modelo existir, converte para inteiro; senão, usa 0."
+
+
+// Dicionário:
+// isset = Se existir
+// ($_POST['tipo']) = o elemento
+// ? = então 
+// intval = converte para inteiro 
+// ($_POST['tipo']) = esse elemento
+// : = caso contrario
+// 0 = é zero
+// ?? =  é um atalho para isset() ? ... : ...    [coalescência nula ??]
+
+
+// . é o acesso de recursos do Jquery
+// val é função
+// o js manipula o dom
+// dom é os elementos ja carregados na tela
+// outra forma é o php para manipular os html
+
+// $conexao = parent::retornarConexao(); // Chamar função de algo herdado é parent
+
+
+
+
+//
+// <?php
+
+// namespace Src\Controller;
+
+// use Src\VO\TipoVO;
+// use Src\Model\TipoEquipamentoMODEL;
+
+// class TipoEquipamentoCTRL
+// { // Tipar os itens que vierem
+
+//     private $model; // Restringir essa classe
+
+//     public function __construct()
+//     {
+//         $this->model = new TipoEquipamentoMODEL();
+//     }
+
+//     public function CadastrarTipoEquipamentoCTRL(TipoVO $vo) : int // $vo vem da dataview
+//     { 
+//         // foi checado
+//         if(empty($vo->getNomeTipo())) // Se estiver vazio (empty) o $vo, retorna 0
+//             return 0; // Quando for uma única linha executada e a condição do if for verdadeira, não precisa de {} 
+      
+//         // foi passado para frente
+//         $model = new TipoEquipamentoMODEL(); // A forma de uma camada se comunicar com a outra, criando um objeto na camada da frente
+
+//         // Chama a função, o metodo que se quer na camada da frente passando o objeto validado
+//         $ret = $model->CadastrarTipoEquipamentoMODEL($vo); // Acessar o recurso do objeto criado
+//         // cria uma variavel chamada $ret para receber o retorno (1 ou -1)
+//         return $ret;
+//     }
+
+// }
+
+// public static function SELECIONAR_TIPO_EQUIPAMENTO()
+// {
+//     $sql = 'SELECT      id, nome_tipo
+//             FROM        tb_tipo
+//             ORDER BY    nome_tipo'     Em ordem alfabetica e já é crescente então não precisa do ASC se quer decrescente DESC (Z a A)
+// }
+
+// No caso para aparecer na tela os dados consultados seguiria essa ordem, 
+// Esse ConsultarTipoEquipamentoCTRL() no tipo_equipamento_dataview.php; 
+// chama esse ConsultarTipoEquipamentoCTRL() do TipoEquipamentoCTRL.php, 
+// essa função possui o ConsultarTipoEquipamentoMODEL(); que irá chamar o ConsultarTipoEquipamentoMODEL() da TipoEquipamentoMODEL.php 
+// que irá retornar o return $sql->fetchAll(\PDO::FETCH_ASSOC); // Pesquisa do Banco, que irá retorna para o return $this->model->ConsultarTipoEquipamentoMODEL(); 
+//o TipoEquipamentoCTRL.php 
+
+A pasta dataview possui o $tipos_equipamentos = $ctrl->ConsultarTipoEquipamentoCTRL();
+
+O ConsultarTipoEquipamentoCTRL é da pasta CTRL e está no arquivo TipoEquipamentoCTRL.php e esse possui a função com o: return $this->model->ConsultarTipoEquipamentoMODEL();
+na pasta MODEL
+
+Nesse caso a MODEL possui o arquivo TipoEquipamentoMODEL.php que possui uma função que irá retornar o: return $sql->fetchAll(\PDO::FETCH_ASSOC); // Pesquisa do Banco
+
+Então o TipoEquipamentoCTRL.php da pasta CTRL irá receber o retorno da pesquisa e passar para o tipo_equipamento_dataview que está na pasta dataview.
+
+
+
+<tbody>
+    <?php for ($i = 0; $i < count($tipos_equipamentos); $i++) { ?>
+        <tr>
+            <td><?= $tipos_equipamentos[$i]['nome_tipo'] ?></td>
+            <td>
+                <a href="alterar_tipoequipamento.php?id=<?= $tipos_equipamentos[$i]['id'] ?>" class="btn btn-warning btn-xs">Alterar</a>
+
+                <form method="post" style="display:inline;">
+                    <input type="hidden" name="id_tipoequipamento" value="<?= $tipos_equipamentos[$i]['id'] ?>">
+                    <button type="submit" class="btn btn-danger btn-xs" name="btn_excluir" onclick="return confirm('Tem certeza que deseja excluir?')">Excluir</button>
+                </form>
+            </td>
+        </tr>
+    <?php } ?>
+</tbody>
+
+
+
+
+✅ Métodos corretos do Toastr são:
+
+    toastr.success() → verde, sucesso
+
+    toastr.info() → azul, informativo
+
+    toastr.warning() → amarelo, aviso
+
+    toastr.error() → vermelho, erro
+
+
+
+    Front
+    Js pega informações e passa para o Ajax
+    O Ajax passa para o PHP
+    No PHP ocorre todo o tratamento dos dados para o banco de dados e depois retorna para o Ajax
+    O Ajax retorna para o Js que passa para o Front
+    Sem piscar a tela o AJAX simula um Post
+
+
+
+    Desktop: Precisa de um computador razoavel, o sistema irá competir por memoria ram com os outros itens abertos como por exemplo, programas e paginas web
+
+    Web: É só um servidor que você tem a hospedagem 
+
+
+
+
+
+    POSSIBILIDADES DE USO:
+ *
+ * .val([value])
+ * --------------------------------------------------------------------------------
+ * • Recuperar valor de elementos de formulário:
+ *     – <input type="text|password|email|number|hidden|date|…>
+ *     – <textarea>
+ *     – <select> (retorna string; se for <select multiple>, retorna array de strings)
+ *     – <input type="radio"> (retorna value do radio selecionado)
+ *     – <input type="checkbox"> (retorna "on" se marcado, undefined ou "" se desmarcado)
+ *
+ * • Definir valor de elementos de formulário:
+ *     – passar string ou número para preencher <input> e <textarea>
+ *     – passar string para selecionar opção em <select>
+ *     – passar array de strings para selecionar múltiplas opções em <select multiple>
+ *     – passar value para marcar checkbox/radio via script
+ *
+ * • Retorno / Comportamento:
+ *     – sem parâmetro: lê e retorna string ou array (no caso de múltipla seleção)
+ *     – com parâmetro: define o atributo value; retorna o objeto jQuery (para chaining)
+ *     – se usado em elemento sem value, retorna undefined
+ *
+ *
+ * .html([htmlString])
+ * --------------------------------------------------------------------------------
+ * • Recuperar conteúdo HTML interno (innerHTML) de qualquer elemento:
+ *     – <div>, <span>, <p>, <td>, <li>, etc.
+ *
+ * • Definir conteúdo HTML interno:
+ *     – inserir texto puro
+ *     – inserir tags e marcação complexa (<strong>, <em>, <ul>, <table>, …)
+ *     – sobrescrever TODO o conteúdo anterior do elemento
+ *
+ * • Observações:
+ *     – sem parâmetro: lê e retorna todo o HTML interno como string
+ *     – com parâmetro: recebe string, interpreta como HTML e renderiza
+ *     – remove event handlers vinculados aos elementos substituídos
+ *     – para inserir texto sem interpretar tags, prefira .text()
+ *
+ * EXEMPLOS RÁPIDOS:
+ *   var txt = $("#meuInput").val();            // lê valor
+ *   $("#meuInput").val("Olá Mundo");           // define valor
+ *   var lista = $("#meuSelect").val();         // lê array em select múltiplo
+ *   $("#meuSelect").val(["1","3"]);            // seleciona opções 1 e 3
+ *
+ *   var html = $("#meuSpan").html();           // lê innerHTML
+ *   $("#meuSpan").html("<strong>Importante</strong>"); // define innerHTML com tags
+ */
+
+
+/**
+ * .val(): sem parâmetro, retorna o value de <input>, <textarea> ou <select> (string ou array p/ multiselect);
+ * .val(): com parâmetro (string ou array), define o value e retorna o objeto jQuery (chainable).
+ *
+ * .html(): sem parâmetro, retorna o innerHTML de qualquer elemento como string;
+ * .html(): com parâmetro (string contendo HTML), define todo o conteúdo interno (aceita tags/texto) e sobrescreve o anterior.
+ */
+
+
+ .val() só atua em controles de formulário (<input>, <textarea>, <select>) e lê (sem argumento) ou define (com argumento) o atributo value.
+
+.html() funciona em qualquer elemento e lê (sem argumento) ou substitui (com argumento) o conteúdo interno como HTML — você pode injetar tags como <span>, <strong>, listas etc.
+
+
+
+
+Parte	Faz o quê?
+HTML (equipamento.php)	Deixa o <select id="tipo"> lá vazio ou com "Selecione".
+PHP (equipamento_dataview.php)	Só gera as <option>.
+JavaScript (equipamento_ajax.js)	Joga as <option> dentro do <select> usando html().
+
+
+
+
+
+
+
+<option value="">Selecione</option> <!-- <- aqui a opção vazia -->
+    <?php foreach ($tipos as $item) { ?>
+        <option value="<?= $item['id'] ?>"><?= $item['nome_tipo'] ?></option>
+    <?php } ?>
+
+<?php } else if (isset($_POST['carregar_modelos'])) {
+
+    $modelos = (new ModeloEquipamentoCTRL)->ConsultarModeloCTRL();
+?>
+
+    <option value="">Selecione</option>
+    <?php foreach ($modelos as $item) { ?>
+        <option value="<?= $item['id'] ?>"><?= $item['nome_modelo'] ?></option>
+    <?php } ?>
+
+
+<?php
+}
+?>
+
+
+$.post("../../Resource/dataview/equipamento_dataview.php", { carregar_tipos: true }, function(retorno){
+        $("#tipo").html(retorno);
+    });
+
+
+
+
+<option value="<?= $item['id'] ?>"><?= $item['nome_modelo'] ?></option> para aparecer no alterar antigo jeito pena q nao funciona
+
+regra de negocio mudou então o excluir não tem necessidade porque pode acontecer de estar descartado e ainda está ali com o excluir parado
+<a href="" data-toggle="modal" data-target="#modal-excluir" onclick="CarregarExcluir('<?= $item['equipamento_id'] ?>', '<?= $item['nome_tipo'] . ' / ' . $item['nome_modelo'] . ' / ' . $item['identificacao'] ?>')" class="btn btn-danger btn-xs" name="btn_excluir">Excluir</a>
+
+
+
+
+
+
+
+Comando para ligar  e desligar a validação das keys para poder excluir
+SET FOREIGN_KEY_CHECKS =  0; 
+truncate tb_cidade;  // Aqui vc pode testar em gastar id
+truncate tb_estado;
+SET FOREIGN_KEY_CHECKS =  1; 
+
+
+
+
+
+
+
+
+

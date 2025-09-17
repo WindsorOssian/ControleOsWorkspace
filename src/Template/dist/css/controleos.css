@@ -1,0 +1,25 @@
+h3 {
+    color:#2da8ec;
+}
+
+.btn-btn-botaoazul {
+    
+    background-color: #5bc0de; /* Cor de fundo azul */
+    color: #fff;              /* Cor do texto */
+    border: 1px solid #5bc0de; 
+    border-radius: 4px;       /* Se quiser cantos arredondados */
+    padding: 6px 12px;
+    cursor: pointer;
+
+}
+
+/* Nossos botões não tem um padrão, o alterar e excluir ficam sobreados ao escolher */
+.btn-descarte {
+    background-color: #828184a2; /* Cinza claro Bootstrap */
+    color: white;
+}
+
+.btn-descarte-info{
+    background-color: #444346c8; /* Cinza escuro Bootstrap */
+    color: white;
+}

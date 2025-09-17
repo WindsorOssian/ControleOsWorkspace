@@ -1,0 +1,173 @@
+<?php
+
+namespace Src\Public;
+
+use FontLib\Table\Type\head;
+
+class Util
+{
+
+    public static function IniciarSessao(): void
+    {
+        if (!isset($_SESSION))
+            session_start();
+    }
+
+    public static function CriarSessao(int $id, string $nome): void
+    {
+        self::IniciarSessao();
+        $_SESSION['cod'] = $id;
+        $_SESSION['nome'] = $nome;
+    }
+
+    public static function Deslogar()
+    {
+        self::IniciarSessao(); // Vai acessar o servidor e depois limpa o que está iniciado
+        unset($_SESSION['cod']);
+        unset($_SESSION['nome']);
+        self::ChamarPagina('http://localhost/ControleOs/src/View/acesso/login');
+    }
+
+    public static function VerificarLogado()
+    {
+        self::IniciarSessao();
+        if (!isset($_SESSION['cod']) || empty($_SESSION['cod']))
+            self::ChamarPagina('http://localhost/ControleOs/src/View/acesso/login');
+    }
+
+    public static function CodigoLogado(): int
+    {
+        self::IniciarSessao();
+        return $_SESSION['cod'];
+    } // No caso sem login return 1; Foi colocado para testar o erro, ele simuta um código logado
+
+    public static function NomeLogado(): string
+    {
+        self::IniciarSessao();
+        return $_SESSION['nome'];
+    }
+
+    public static function MostrarDadosArray($arr)
+    { // Vai exibir os conteúdos do array de forma formatada
+        echo '<prev>';
+        print_r($arr);
+        echo '</pre>';
+        exit;
+    }
+
+
+    private static function SetarFusoHorario()
+    {
+        date_default_timezone_set('America/Sao_Paulo'); // Para setar o fuso horario, existe no manual do php todos os horarios do mundo
+    }
+
+    public static function DataAtual()
+    {
+        self::SetarFusoHorario();
+        return date('Y-m-d'); // date('d/m/Y'); Para formatar em data Brasileira
+
+    }
+
+    public static function DataAtualBr()
+    {
+        self::SetarFusoHorario();
+        return date('d/m/Y');
+    }
+
+    public static function HoraAtual()
+    {
+        self::SetarFusoHorario();
+        return date('H:i');
+    }
+
+    public static function DataHoraAtual()
+    {
+        self::SetarFusoHorario();
+        return date('Y-m-d H:i');  // 'Y-m-d H:i:s' Para adicionar segundos
+    }
+
+    public static function TirarCaracteresEspeciais($palavra) // Para usar nos campos de máscaras: cpf, telefone, etc
+    {
+        $especiais = array(".", ",", ";", "!", "@", "#", "%", "¨", "*", "(", ")", "+", "-", "=", "§", "$", "|", "\\", ":", "/", "<", ">", "?", "{", "}", "[", "]", "&", "'", '"', "´", "`", "?", "“", "”", '$', "'", "'", '  ');
+        $palavra = str_replace($especiais, "", trim($palavra));
+        return $palavra;
+    }
+
+    public static function RemoverTags($palavra) // Para email
+    {
+        $palavra = strip_tags($palavra);
+        return $palavra;
+    }
+
+    public static function TratarDadosGeral($palavra)
+    {
+
+        $especiais = array(".", ",", ";", "!", "@", "#", "%", "¨", "*", "(", ")", "+", "-", "=", "§", "$", "|", "\\", ":", "/", "<", ">", "?", "{", "}", "[", "]", "&", "'", '"', "´", "`", "?", "“", "”", '$', "'", "'", '  ');
+        // $especiais = array(
+        //     "`", "~", "!", "@", "#", "$", "%", "^", "&", "*", "(", ")", "-", "_", 
+        //     "=", "+", "[", "]", "{", "}", "\\", "|", ";", ":", "'", "\"", "‘", "’", 
+        //     "“", "”", "<", ">", ",", ".", "?", "/", "€", "£", "¥", "¢", "§", "©", 
+        //     "®", "™", "¶", "°", "±", "÷", "×", "µ", "¿", "¡", "¬"
+        // );  // Esse parece mais completo 
+
+        $palavra = strip_tags($palavra);
+        $palavra = str_replace($especiais, "", trim($palavra));
+        return $palavra;
+    }
+
+    public static function MostrarSituacao(int $sit): string
+    {
+        $situacao = '';
+
+        switch ($sit) {
+            case SITUACAO_ATIVO:
+                $situacao = '<strong style="color: #008000;">ATIVO</strong>';
+                break;
+
+            case SITUACAO_INATIVO:
+                $situacao = '<strong style="color: #FF0000;">INATIVO</strong>';
+                break;
+        }
+
+        return $situacao;
+    }
+
+    // Para mostrar o que o usuario é invés dos números logicos tipo 1,2,3
+    public static function MostrarTipoUsuario(int $tipo): string
+    { // Inicia o $nome_tipo = ''; como string
+        $nome_tipo = '';
+
+        switch ($tipo) {
+            case USUARIO_ADM:
+                $nome_tipo = "ADMINISTRADOR";
+                break;
+
+            case USUARIO_FUNCIONARIO:
+                $nome_tipo = "FUNCIONÁRIO";
+                break;
+
+            case USUARIO_TECNICO:
+                $nome_tipo = "TÉCNICO";
+                break;
+        }
+
+        return $nome_tipo;
+    }
+
+    public static function ChamarPagina($pag)
+    {
+        header("location: $pag.php");
+        exit;
+    }
+
+
+    public static function CriptografarSenhar($senha): string
+    {
+        return password_hash($senha, PASSWORD_DEFAULT);
+    }
+
+    public static function VerificarSenha($senha_digitada, $senha_hash): bool
+    {
+        return password_verify($senha_digitada, $senha_hash);
+    }
+}

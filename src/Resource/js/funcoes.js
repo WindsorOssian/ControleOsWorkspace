@@ -1,0 +1,284 @@
+function BASE_URL_DATAVIEW(dataview) { // Função para retornar o caminho, igual quando fez a PATH
+    return '../../Resource/dataview/' + dataview + '.php';
+
+}
+
+function BASE_PATH() {
+    return "http://localhost/ControleOs/src/View/adm/";
+
+}
+
+function LimparNotificacoes(formID) {
+    $("#" + formID + " input, #" + formID + " textarea, #" + formID + " select").each(function () {
+        $(this).val('');// Limpar campos (O item da vez = this e val = valor e deixar '' vazio)
+        $(this).removeClass("is-invalid").removeClass("is-valid");
+
+    });
+
+}
+
+function FecharModal(nome_modal) {
+    $("#" + nome_modal).modal("hide");
+
+}
+
+function NotificarCampos(formID) {
+    let ret = true;
+
+    // Usar o for it no Js utilizando o Jquery   Seria- "Hasteg" + FormId + "Input,"    each do foreach
+    // Um erro comum é esquecer do espaços entre as palavras, segue o exemplo:
+    // $("#" + formID + "*espaço*input, #" + formID + "*espaço*textarea, #" + formID + "*espaço*select")
+    $("#" + formID + " input, #" + formID + " textarea, #" + formID + " select").each(function () {
+
+        if ($(this).hasClass("obg")) { // Class customizada
+
+            if ($(this).val() == "") {
+                ret = false;
+                $(this).addClass("is-invalid");
+            } else {
+                $(this).removeClass("is-invalid").addClass("is-valid");
+            }
+
+        }
+    });
+    if (!ret)
+        MostrarMensagem(0);
+    return ret;
+
+}
+
+function NotificarCamposAlocar(formID) {
+    let ret = true;
+
+
+    $("#" + formID + " select").each(function () {
+
+        if ($(this).hasClass("obg")) {
+
+            if ($(this).val() == "") {
+                ret = false;
+                $(this).addClass("is-invalid");
+            } else {
+                $(this).removeClass("is-invalid").addClass("is-valid");
+            }
+
+        }
+    });
+    if (!ret)
+        MostrarMensagem(0);
+    return ret;
+
+}
+
+function FocarCampoTravar(e, next) { // e é um parametro e next seria o próximo campo
+    if (e.keyCode === 13) { // e seria o evento, a ação do usuario     
+        e.preventDefault(); // Não irá para o Servidor      PreventDefault seria como um typebutton
+        $("#" + next).focus(); // coloca o focus no campo desejado
+    }
+
+}
+
+function Load() {
+    $(".loader").addClass("is-active");
+}
+
+function RemoverLoad() {
+    $(".loader").removeClass("is-active");
+}
+
+function CarregarCamposUsuario(tipo) {
+
+    // Remove os dois ao chamar a função
+    $("#setor").removeClass("obg");
+    $("#empresa").removeClass("obg");
+    // Limpar os campos
+    LimparNotificacoes("formCAD");
+    // Recuperar o tipo de novo
+    $("#tipo").val(tipo);
+
+    switch (tipo) {
+        // Define o que irá mostrar usando o switch case
+        case '1': // ADM, precisa esconder as opções desnecessárias com hide
+
+            $("#divDadosUsuario").show();
+            $("#divDadosEndereco").show();
+            $("#btn_cadastrar").show();
+            $("#divUsuarioFuncionario").hide();
+            $("#divUsuarioTecnico").hide();
+
+            break;
+
+        case '2': // FUNCIONÁRIO, precisa esconder as opções desnecessárias com hide
+
+            $("#divDadosUsuario").show();
+            $("#divDadosEndereco").show();
+            $("#divUsuarioFuncionario").show();
+            $("#btn_cadastrar").show();
+            $("#divUsuarioTecnico").hide();
+
+            // Seta o obg
+            $("#setor").addClass("obg");
+            // Função para carregar setores quando selecionado o FUNCIONÁRIO
+            CarregarSetores();
+
+            break;
+
+        case '3': // TÉCNICO, precisa esconder as opções desnecessárias com hide
+
+            $("#divDadosUsuario").show();
+            $("#divDadosEndereco").show();
+            $("#divUsuarioTecnico").show();
+            $("#btn_cadastrar").show();
+            $("#divUsuarioFuncionario").hide();
+
+            // Seta o obg
+            $("#empresa").addClass("obg");
+
+
+            break;
+
+        default: // Se for nesse caso esconde tudo
+
+            $("#divDadosUsuario").hide();
+            $("#divDadosEndereco").hide();
+            $("#divUsuarioTecnico").hide();
+            $("#btn_cadastrar").hide();
+            $("#divUsuarioFuncionario").hide();
+
+            break;
+    }
+}
+
+// function validarCpf(cpf) {
+//     cpf = cpf.replace(/\D/g, '');
+//     if (cpf.toString().length != 11 || /^(\d)\1{10}$/.test(cpf)) {
+//         MostrarMensagem(-4);
+//         $("#cpf").val('');
+//         return false;
+//     }
+
+//     [9, 10].forEach(function (j) {
+//         var soma = 0,
+//             r;
+//         cpf.split(/(?=)/).splice(0, j).forEach(function (e, i) {
+//             soma += parseInt(e) * ((j + 2) - (i + 1));
+//         });
+//         r = soma % 11;
+//         r = (r < 2) ? 0 : 11 - r;
+//         if (r != cpf.substring(j, j + 1)) {
+//             MostrarMensagem(-4);
+//             $("#cpf").val('');
+//             return false;
+//         }
+//     });
+
+//     // if(!result)
+//     //     MostrarMensagem(-4);
+// }
+
+function validarCpf(cpf) {
+
+    if (cpf != "") {
+
+        cpf = cpf.replace(/\D/g, '');
+        let result = true;
+        if (cpf.toString().length != 11 || /^(\d)\1{10}$/.test(cpf)) {
+            result = false;
+        }
+
+        [9, 10].forEach(function (j) {
+            var soma = 0, r;
+            cpf.split(/(?=)/).splice(0, j).forEach(function (e, i) {
+                soma += parseInt(e) * ((j + 2) - (i + 1));
+            });
+            r = soma % 11;
+            r = (r < 2) ? 0 : 11 - r;
+            if (r != cpf.substring(j, j + 1)) {
+                result = false;
+            }
+        });
+
+        if (!result) {
+            MostrarMensagem(-4);
+            $("#cpf").val('');
+        }
+    }
+}
+
+function validarEmail(email) {
+    let re = /\S+@\S+\.\S+/;
+    let retorno = true;
+    // Se for true não executa o código abaixo que verifica se o email é valido
+    if (!re.test(email)) {
+        $("#email").val('');
+        MostrarMensagem(-5);
+        retorno = false;
+    }
+
+    return retorno;
+
+}
+
+function ContadordeArea() {
+    $('textarea[maxlength]').each(function () {
+        var $textarea = $(this);
+        var maxLength = parseInt($textarea.attr('maxlength'));
+
+        // Cria o contador abaixo do textarea (caso ainda não exista)
+        if ($textarea.next('.contador-caracteres').length === 0) {
+            $textarea.after('<div class="contador-caracteres" style="margin-top: 5px; font-size: 12px; color: gray;"></div>');
+        }
+
+        var $contador = $textarea.next('.contador-caracteres');
+
+        // Função para atualizar contador
+        function atualizarContador() {
+            var restante = maxLength - $textarea.val().length;
+            $contador.text('Caracteres restantes: ' + restante);
+
+            if (restante <= 20) {
+                $contador.css('color', 'red');
+            } else if (restante <= 50) {
+                $contador.css('color', 'orange');
+            } else {
+                $contador.css('color', 'green');
+            }
+
+            // Impede ultrapassar o limite
+            if ($textarea.val().length > maxLength) {
+                $textarea.val($textarea.val().substring(0, maxLength));
+            }
+        }
+
+        // Inicializa o contador
+        atualizarContador();
+
+        // Atualiza ao digitar
+        $textarea.on('input', atualizarContador);
+    });
+}
+
+function RedirecionarPagina(url, segundos) {
+
+    setTimeout(() => {
+        window.location = BASE_PATH() + url;
+    }, segundos * 1000);
+
+}
+
+function ativarEnterParaProximoCampo(selector = 'input, select, textarea') {
+    const campos = document.querySelectorAll(selector);
+
+    campos.forEach((campo, index) => {
+        campo.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                const proximo = campos[index + 1];
+                if (proximo) {
+                    proximo.focus();
+                }
+            }
+        });
+    });
+}
+

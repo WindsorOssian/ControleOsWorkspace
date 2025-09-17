@@ -1,0 +1,462 @@
+------------------------------------------
+Data do erro: 13/04/2025
+Hora do erro: 13:33
+Código do logado: 1
+Função do erro: CadastrarTipoEquipamento
+Erro técnico: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'db_controleos.tb_tipo1234' doesn't exist
+------------------------------------------
+Data do erro: 13/04/2025
+Hora do erro: 13:33
+Código do logado: 1
+Função do erro: CadastrarTipoEquipamento
+Erro técnico: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'db_controleos.tb_tipo1234' doesn't exist
+------------------------------------------
+Data do erro: 15/04/2025
+Hora do erro: 20:44
+Código do logado: 1
+Função do erro: CadastrarTipoEquipamento
+Erro técnico: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'db_controleos.tb_tipoeee' doesn't exist
+------------------------------------------
+Data do erro: 29/04/2025
+Hora do erro: 10:56
+Código do logado: 1
+Função do erro: CadastrarEquipamento
+Erro técnico: SQLSTATE[23000]: Integrity constraint violation: 1452 Cannot add or update a child row: a foreign key constraint fails (`db_controleos`.`tb_equipamento`, CONSTRAINT `fk_tb_equipamento_tb_modelo1` FOREIGN KEY (`modelo_id`) REFERENCES `tb_modelo` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION)
+------------------------------------------
+Data do erro: 03/05/2025
+Hora do erro: 22:02
+Código do logado: 1
+Função do erro: ExcluirEquipamento
+Erro técnico: SQLSTATE[23000]: Integrity constraint violation: 1451 Cannot delete or update a parent row: a foreign key constraint fails (`db_controleos`.`tb_alocar`, CONSTRAINT `fk_tb_alocar_tb_equipamento1` FOREIGN KEY (`equipamento_id`) REFERENCES `tb_equipamento` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION)
+------------------------------------------
+Data do erro: 03/05/2025
+Hora do erro: 22:11
+Código do logado: 1
+Função do erro: ExcluirEquipamento
+Erro técnico: SQLSTATE[23000]: Integrity constraint violation: 1451 Cannot delete or update a parent row: a foreign key constraint fails (`db_controleos`.`tb_alocar`, CONSTRAINT `fk_tb_alocar_tb_equipamento1` FOREIGN KEY (`equipamento_id`) REFERENCES `tb_equipamento` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION)
+------------------------------------------
+Data do erro: 03/05/2025
+Hora do erro: 22:14
+Código do logado: 1
+Função do erro: ExcluirEquipamento
+Erro técnico: SQLSTATE[23000]: Integrity constraint violation: 1451 Cannot delete or update a parent row: a foreign key constraint fails (`db_controleos`.`tb_alocar`, CONSTRAINT `fk_tb_alocar_tb_equipamento1` FOREIGN KEY (`equipamento_id`) REFERENCES `tb_equipamento` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION)
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 10:58
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 10:58
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 10:58
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 10:58
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 10:58
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 10:58
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 10:58
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 11:04
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 11:04
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 11:04
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 11:04
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 11:04
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 11:04
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 11:04
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 11:04
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 11:04
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 11:04
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 11:08
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 11:08
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 11:09
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 11:34
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 11:56
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 12:01
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 12:02
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 12:31
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 12:31
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 12:31
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 12:31
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 12:31
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 12:31
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 12:31
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 12:31
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 12:31
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 12:31
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 12:31
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 12:31
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 12:31
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 12:33
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 12:33
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 14:56
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 16:09
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 16:09
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 16:12
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[23000]: Integrity constraint violation: 1048 Column 'usuario_id' cannot be null
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 16:12
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[23000]: Integrity constraint violation: 1048 Column 'usuario_id' cannot be null
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 16:12
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[23000]: Integrity constraint violation: 1048 Column 'usuario_id' cannot be null
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 16:33
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[23000]: Integrity constraint violation: 1048 Column 'usuario_id' cannot be null
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 16:48
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[23000]: Integrity constraint violation: 1048 Column 'usuario_id' cannot be null
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 18:10
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'tb_setor' in 'field list'
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 18:11
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'tb_setor' in 'field list'
+------------------------------------------
+Data do erro: 06/06/2025
+Hora do erro: 18:11
+Código do logado: 1
+Função do erro: CadastrarUsuario
+Erro técnico: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'tb_setor' in 'field list'
+------------------------------------------
+Data do erro: 27/06/2025
+Hora do erro: 16:52
+Código do logado: 1
+Função do erro: AlterarUsuario
+Erro técnico: SQLSTATE[42000]: Syntax error or access violation: 1064 You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE id = '3'' at line 3
+------------------------------------------
+Data do erro: 27/06/2025
+Hora do erro: 16:56
+Código do logado: 1
+Função do erro: AlterarUsuario
+Erro técnico: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'id' in 'where clause'
+------------------------------------------
+Data do erro: 30/06/2025
+Hora do erro: 17:36
+Código do logado: 1
+Função do erro: AlterarUsuario
+Erro técnico: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'tb_setor_id' in 'field list'
+------------------------------------------
+Data do erro: 30/06/2025
+Hora do erro: 17:36
+Código do logado: 1
+Função do erro: AlterarUsuario
+Erro técnico: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'tb_setor_id' in 'field list'
+------------------------------------------
+Data do erro: 30/06/2025
+Hora do erro: 17:36
+Código do logado: 1
+Função do erro: AlterarUsuario
+Erro técnico: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'tb_setor_id' in 'field list'
+------------------------------------------
+Data do erro: 30/06/2025
+Hora do erro: 17:48
+Código do logado: 1
+Função do erro: AlterarUsuario
+Erro técnico: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'tb_setor_id' in 'field list'
+------------------------------------------
+Data do erro: 30/06/2025
+Hora do erro: 17:49
+Código do logado: 1
+Função do erro: AlterarUsuario
+Erro técnico: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'tb_setor_id' in 'field list'
+------------------------------------------
+Data do erro: 30/06/2025
+Hora do erro: 17:49
+Código do logado: 1
+Função do erro: AlterarUsuario
+Erro técnico: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'tb_setor_id' in 'field list'
+------------------------------------------
+Data do erro: 30/06/2025
+Hora do erro: 17:50
+Código do logado: 1
+Função do erro: AlterarUsuario
+Erro técnico: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'tb_setor_id' in 'field list'
+------------------------------------------
+Data do erro: 30/06/2025
+Hora do erro: 17:57
+Código do logado: 1
+Função do erro: AlterarUsuario
+Erro técnico: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'tb_setor' in 'field list'
+------------------------------------------
+Data do erro: 30/06/2025
+Hora do erro: 18:00
+Código do logado: 1
+Função do erro: AlterarUsuario
+Erro técnico: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'setor_id' in 'field list'
+------------------------------------------
+Data do erro: 30/06/2025
+Hora do erro: 18:24
+Código do logado: 1
+Função do erro: AlterarUsuario
+Erro técnico: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'setor_id' in 'field list'
+------------------------------------------
+Data do erro: 30/06/2025
+Hora do erro: 18:24
+Código do logado: 1
+Função do erro: AlterarUsuario
+Erro técnico: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'setor_id' in 'field list'
+------------------------------------------
+Data do erro: 30/06/2025
+Hora do erro: 18:24
+Código do logado: 1
+Função do erro: AlterarUsuario
+Erro técnico: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'setor_id' in 'field list'
+------------------------------------------
+Data do erro: 08/09/2025
+Hora do erro: 09:13
+Código do logado: 7
+Função do erro: AlterarSenhaUsuario
+Erro técnico: SQLSTATE[HY000]: General error: 1205 Lock wait timeout exceeded; try restarting transaction
+------------------------------------------
+Data do erro: 08/09/2025
+Hora do erro: 09:14
+Código do logado: 7
+Função do erro: AlterarSenhaUsuario
+Erro técnico: SQLSTATE[HY000]: General error: 1205 Lock wait timeout exceeded; try restarting transaction
+------------------------------------------
+Data do erro: 08/09/2025
+Hora do erro: 09:18
+Código do logado: 7
+Função do erro: AlterarSenhaUsuario
+Erro técnico: SQLSTATE[HY000]: General error: 1205 Lock wait timeout exceeded; try restarting transaction
+------------------------------------------
+Data do erro: 08/09/2025
+Hora do erro: 09:21
+Código do logado: 7
+Função do erro: AlterarSenhaUsuario
+Erro técnico: SQLSTATE[HY000]: General error: 1205 Lock wait timeout exceeded; try restarting transaction
+------------------------------------------
+Data do erro: 08/09/2025
+Hora do erro: 09:28
+Código do logado: 7
+Função do erro: AlterarSenhaUsuario
+Erro técnico: SQLSTATE[HY000]: General error: 2006 MySQL server has gone away
+------------------------------------------
+Data do erro: 13/09/2025
+Hora do erro: 12:53
+Código do logado: 7
+Função do erro: AbrirChamado
+Erro técnico: SQLSTATE[42000]: Syntax error or access violation: 1064 You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '= id = '8'' at line 3
