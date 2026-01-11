@@ -60,8 +60,9 @@ class TipoEquipamentoMODEL extends Conexao // Serve para possuir as funções da
         try {
             $sql->execute();
             return 1;
-        } catch (Exception $ex) {
-            echo $ex->getMessage();
+        } catch (Exception $ex){
+            $vo->setErroTecnico($ex->getMessage());
+            parent::GravarErroLog($vo);
             return -1;
         }
     }
@@ -73,11 +74,20 @@ class TipoEquipamentoMODEL extends Conexao // Serve para possuir as funções da
 
         $sql->bindValue(1, $vo->getId());
 
+        // try {
+        //     $sql->execute();
+        //     return 1;
+        // } catch (Exception $ex){
+        //     echo $ex->getMessage();
+        //     return -1;
+        // }
+
         try {
             $sql->execute();
             return 1;
         } catch (Exception $ex){
-            echo $ex->getMessage();
+            $vo->setErroTecnico($ex->getMessage());
+            parent::GravarErroLog($vo);
             return -1;
         }
     }

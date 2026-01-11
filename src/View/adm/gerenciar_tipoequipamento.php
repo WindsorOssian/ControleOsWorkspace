@@ -41,7 +41,7 @@ include_once dirname(__DIR__, 2) . '/Resource/dataview/tipo_equipamento_dataview
                     <div class="card-header">
                         <h3>Gerenciar tipo de equipamento</h3>
 
-                        <h6>Aqui você gerencia todos os modelos de equipamentos cadastrados</h6>
+                        <h6>Aqui você gerencia todos os tipos de equipamentos cadastrados</h6>
 
                     </div>
                     <div class="card-body">
@@ -49,7 +49,7 @@ include_once dirname(__DIR__, 2) . '/Resource/dataview/tipo_equipamento_dataview
                             <div class="form-group">
 
                                 <label>Nome do tipo</label>
-                                <input class="form-control obg" placeholder="Digite aqui..." name="tipoequipamento" id="tipoequipamento">
+                                <input maxlength="30" class="form-control obg" placeholder="Digite aqui..." name="tipoequipamento" id="tipoequipamento">
 
                             </div>
 

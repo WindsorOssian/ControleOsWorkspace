@@ -7,6 +7,14 @@ include_once dirname(__DIR__, 2) . '/Resource/dataview/usuario_dataview.php';
 // echo '<pre>';
 // print_r($dados);
 // echo '</pre>';
+
+// Se não existir dados ou se estiver vazio, redireciona para consultar usuário
+if (!isset($dados) || empty($dados)) {
+    Util::ChamarPagina('consultar_usuario');
+    exit;
+}
+// Se alguém acessar a página sem a dataview, a variável $dados não existirá → então será redirecionado.
+
 ?>
 <!DOCTYPE html>
 <html>
@@ -72,13 +80,13 @@ include_once dirname(__DIR__, 2) . '/Resource/dataview/usuario_dataview.php';
                                     <div class="row">
                                         <div class="form-group col-md-9">
                                             <label>Nome</label>
-                                            <input value="<?= $dados['nome_usuario'] ?>" type="text" name="nome" id="nome" class="form-control obg" placeholder="Digite aqui o Nome...">
+                                            <input maxlength="50" value="<?= $dados['nome_usuario'] ?>" type="text" onblur="validarNome($(this))" name="nome_usuario" id="nome_usuario" class="form-control obg" placeholder="Digite aqui o Nome...">
 
                                         </div>
 
                                         <div class="form-group col-md-3">
                                             <label>Telefone</label>
-                                            <input value="<?= $dados['tel_usuario'] ?>" type="text" name="telefone" id="telefone" class="form-control cel num obg" placeholder="Digite aqui o Telefone...">
+                                            <input maxlength="18" value="<?= $dados['tel_usuario'] ?>" type="text" name="telefone" id="telefone" class="form-control cel num obg" placeholder="Digite o telefone com DDD (mínimo 10 dígitos)...">
 
                                         </div>
                                     </div>
@@ -87,13 +95,13 @@ include_once dirname(__DIR__, 2) . '/Resource/dataview/usuario_dataview.php';
                                     <div class="row">
                                         <div class="form-group col-md-6">
                                             <label>CPF</label>
-                                            <input value="<?= $dados['cpf_usuario'] ?>" type="text" onblur="validarCpf(this.value)" name="cpf" id="cpf" class="form-control cpf num obg" placeholder="Digite aqui o CPF...">
-
+                                            <input maxlength="11" value="<?= $dados['cpf_usuario'] ?>" type="text"  name="cpf" id="cpf" class="form-control cpf num obg" placeholder="Digite aqui o CPF...">
+                                            <!-- Deixei sem o onblur para não chamar a verificação de CPF duplicado ao alterar, pois isso já é feito no botão Alterar. -->
                                         </div>
 
                                         <div class="form-group col-md-6">
                                             <label>E-mail</label>
-                                            <input value="<?= $dados['email_usuario'] ?>" onchange="VerificarEmailDuplicado(this.value)" type="text" name="email" id="email" class="form-control obg" placeholder="Digite aqui o E-mail...">
+                                            <input maxlength="50" value="<?= $dados['email_usuario'] ?>" type="text" name="email" id="email" class="form-control obg" placeholder="Digite aqui o E-mail...">
                                             <!-- onblur sempre vai disparar o evento quando tira o foco -->
                                             <!-- onchange é disparado quando o valor do elemento é alterado -->
                                         </div>
@@ -126,7 +134,7 @@ include_once dirname(__DIR__, 2) . '/Resource/dataview/usuario_dataview.php';
                                     <!-- <div id="divUsuarioTecnico" style="display: none;"> -->
 
                                     <label>Nome da empresa</label>
-                                    <input value="<?= $dados['nome_empresa'] ?>" type="text" name="empresa" id="empresa" class="form-control" placeholder="Digite aqui o Nome da Empresa...">
+                                    <input maxlength="45" value="<?= $dados['nome_empresa'] ?>" type="text" name="empresa" id="empresa" class="form-control" placeholder="Digite aqui o Nome da Empresa...">
                                     <br>
 
                                     <!-- </div> -->
@@ -136,19 +144,19 @@ include_once dirname(__DIR__, 2) . '/Resource/dataview/usuario_dataview.php';
                                 <!-- <div id="divDadosEndereco" style="display: none;"> -->
 
                                 <label>CEP</label>
-                                <input value="<?= $dados['cep'] ?>" type="text" onblur="pesquisaCep(this.value)" name="cep" id="cep" class="form-control cep num obg" placeholder="Digite aqui o CEP...">
+                                <input maxlength="8" value="<?= $dados['cep'] ?>" type="text" onblur="pesquisaCep(this.value)" name="cep" id="cep" class="form-control cep num obg" placeholder="Digite aqui o CEP...">
                                 <br>
 
                                 <div class="row">
                                     <div class="form-group col-md-6">
                                         <label>Rua</label>
-                                        <input value="<?= $dados['rua'] ?>" type="text" name="rua" id="rua" class="form-control obg" placeholder="Digite aqui a Rua...">
+                                        <input maxlength="45" value="<?= $dados['rua'] ?>" type="text" onblur="validarRua($(this))" name="rua" id="rua" class="form-control obg" placeholder="Digite aqui a Rua e o número da casa...">
 
                                     </div>
 
                                     <div class="form-group col-md-6">
                                         <label>Bairro</label>
-                                        <input value="<?= $dados['bairro'] ?>" type="text" name="bairro" id="bairro" class="form-control obg" placeholder="Digite aqui o Bairro...">
+                                        <input maxlength="45" value="<?= $dados['bairro'] ?>" type="text" onblur="validarBairro($(this))" name="bairro" id="bairro" class="form-control obg" placeholder="Digite aqui o Bairro...">
 
                                     </div>
                                 </div>
@@ -157,13 +165,13 @@ include_once dirname(__DIR__, 2) . '/Resource/dataview/usuario_dataview.php';
                                 <div class="row">
                                     <div class="form-group col-md-6">
                                         <label>Estado</label>
-                                        <input value="<?= $dados['sigla_estado'] ?>" type="text" disabled name="estado" id="estado" class="form-control obg" placeholder="Digite o CEP(preenchimento automático)">
+                                        <input maxlength="45" value="<?= $dados['sigla_estado'] ?>" type="text" onblur="validarEstado($(this))" disabled name="estado" id="estado" class="form-control obg" placeholder="Digite o CEP(preenchimento automático)">
 
                                     </div>
 
                                     <div class="form-group col-md-6">
                                         <label>Cidade</label>
-                                        <input value="<?= $dados['nome_cidade'] ?>" type="text" disabled name="cidade" id="cidade" class="form-control obg" placeholder="Digite o CEP(preenchimento automático)">
+                                        <input maxlength="45" value="<?= $dados['nome_cidade'] ?>" type="text" onblur="validarCidade($(this))" disabled name="cidade" id="cidade" class="form-control obg" placeholder="Digite o CEP(preenchimento automático)">
 
                                     </div>
                                 </div>

@@ -70,9 +70,14 @@ class ChamadoVO extends LogErroVO
     }
 
     //---- Get data hora do Encerramento
-    public function getDataHoraEncerramento(): string
+    public function getDataEncerramento(): string
     {
-        return Util::DataHoraAtual();
+        return Util::DataAtual();
+    }
+
+    public function getHoraEncerramento(): string
+    {
+        return Util::HoraAtual();
     }
 
     //---- GET e SET Equipamento

@@ -170,7 +170,7 @@ class USUARIO_SQL
         return $sql;
     }
 
-    public static function ALTERAR_FUNCIONARIO(): string 
+    public static function ALTERAR_FUNCIONARIO(): string
     {
         $sql = 'UPDATE tb_funcionario
                    SET setor_id = ?
@@ -179,7 +179,7 @@ class USUARIO_SQL
         return $sql;
     }
 
-    public static function ALTERAR_ENDERECO(): string 
+    public static function ALTERAR_ENDERECO(): string
     {
         $sql = 'UPDATE tb_endereco
                    SET rua = ?,
@@ -189,39 +189,77 @@ class USUARIO_SQL
                  WHERE id = ?';
 
         return $sql;
-
     }
 
-    public static function VALIDAR_LOGIN(){
+    public static function VALIDAR_LOGIN()
+    {
 
-        $sql = 'SELECT id,
-                       nome_usuario,
-                       senha_usuario
-                  FROM tb_usuario
+        $sql = 'SELECT us.id,
+                       us.nome_usuario,
+                       us.senha_usuario,
+                       fu.setor_id
+                    -- tec.nome_empresa
+                  FROM tb_usuario AS us
+             LEFT JOIN tb_funcionario AS fu
+		            ON us.id = fu.usuario_id
+             LEFT JOIN tb_tecnico AS tec
+                    ON us.id = tec.usuario_id       
                  WHERE cpf_usuario = ?      -- CPF CORRETO
                    AND status_usuario = ?'; // E status ativo, se for inativo não pode
-        
-        return $sql;
 
+        return $sql;
     }
 
-    public static function ALTERAR_SENHA(){
+    public static function ALTERAR_SENHA()
+    {
 
         $sql = 'UPDATE tb_usuario 
                    SET senha_usuario = ? 
                  WHERE id = ?';
 
         return $sql;
-
     }
 
     // Para Alterar a Senha precisamos buscar a senha no banco de dados
-    public static function BUSCAR_SENHA(){
+    public static function BUSCAR_SENHA()
+    {
         $sql = 'SELECT senha_usuario
                   FROM tb_usuario
                  WHERE id = ?';
-        
+
         return $sql;
     }
 
+    // Depois vamos para usuario MODEL porque lá vamos usar esse SQL para comparar o cpf atual com a que o usuário digitou
+    public static function BUSCAR_CPF()
+    {
+        $sql = 'SELECT count(cpf_usuario) AS contar_cpf
+                  FROM tb_usuario
+                 WHERE cpf_usuario = ?';
+
+        return $sql;
+    }
+
+    // Novo método para verificar CPF com exceção do próprio usuário (ao alterar)
+    public static function VERIFICAR_CPF_CADASTRADO_COM_EXCECAO(): string
+    {
+        // A query verifica se existe algum registro com o CPF (?), mas que o ID seja diferente do ID passado (?)
+        $sql = 'SELECT count(id) 
+            FROM tb_usuario
+            WHERE cpf_usuario = ? 
+            AND id <> ?'; // <-- A principal alteração é esta linha
+        return $sql;
+    }
+
+
+    // ----------------------------------------------------------------------------
+    // Novo método para verificar EMAIL com exceção do próprio usuário (ao alterar)
+    public static function VERIFICAR_EMAIL_CADASTRADO_COM_EXCECAO(): string
+    {
+        $sql = 'SELECT count(id)
+        FROM tb_usuario
+        WHERE email_usuario = ?
+        AND id <> ?';
+        return $sql;
+    }
 }

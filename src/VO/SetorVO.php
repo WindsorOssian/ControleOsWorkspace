@@ -21,11 +21,11 @@ class SetorVO extends LogErroVO{
     }
 
     // Get e Set NomeModelo
-    public function setNome(string $p_nome) : void
+    public function setNomeSetor(string $p_nome) : void
     {
         $this->nome = Util::RemoverTags($p_nome);
     }
-    public function getNome() : string
+    public function getNomeSetor() : string
     {
         return $this->nome;
     }

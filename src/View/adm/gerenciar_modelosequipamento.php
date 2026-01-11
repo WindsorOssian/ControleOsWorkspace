@@ -51,7 +51,7 @@ include_once dirname(__DIR__, 2) . '/Resource/dataview/modelo_equipamento_datavi
                             <div class="form-group">
 
                                 <label>Nome do modelo</label>
-                                <input type="text" class="form-control obg" placeholder="Digite aqui..." name="tipomodelo" id="tipomodelo">
+                                <input maxlength="30" type="text" class="form-control obg" placeholder="Digite aqui..." name="tipomodelo" id="tipomodelo">
 
                             </div>
 

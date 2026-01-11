@@ -79,7 +79,7 @@ $verbo = $isEdit ? 'alterar' : 'cadastrar';
                                 <br>
 
                                 <label>Identificação</label>
-                                <input type="text" name="identificacao" id="identificacao" class="form-control obg" placeholder="Digite aqui..." value="<?= isset($equipamento) ? $equipamento['identificacao'] : '' ?>">
+                                <input maxlength="20" type="text" name="identificacao" id="identificacao" class="form-control obg" placeholder="Digite aqui..." value="<?= isset($equipamento) ? $equipamento['identificacao'] : '' ?>">
                                 <br>
 
                                 <label for="descricao">Descrição</label>
@@ -121,6 +121,7 @@ $verbo = $isEdit ? 'alterar' : 'cadastrar';
         CarregarTipos();
         CarregarModelos();
         ContadordeArea();
+        ativarEnterParaProximoCampo();
     </script>
 
 </body>

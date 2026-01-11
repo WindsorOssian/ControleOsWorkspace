@@ -29,7 +29,7 @@ class UsuarioMODEL extends Conexao // Serve para possuir as funções da Conexã
         $sql->bindValue($i++, $vo->getSenha());
         $sql->bindValue($i++, $vo->getId());
 
-         try {
+        try {
             // Tenta executar a instrução SQL no banco de dados
             $sql->execute();
             // Se deu tudo certo, retorna 1 indicando sucesso
@@ -42,7 +42,6 @@ class UsuarioMODEL extends Conexao // Serve para possuir as funções da Conexã
             // Retorna -1 indicando que ocorreu um erro
             return -1;
         }
-
     }
 
     public function BuscarSenhaMODEL(int $id): array | null
@@ -53,9 +52,23 @@ class UsuarioMODEL extends Conexao // Serve para possuir as funções da Conexã
         $sql->execute();
 
         return $sql->fetch(\PDO::FETCH_ASSOC);
-
     }
-    
+
+    // Essa parte de cima podemos chamar de assinatura do método
+    public function VerificarCPFDuplicadoMODEL(string $cpf): bool
+    { // Podemos chamar essa função na controller para verificar se o cpf já existe no banco de dados
+
+        $sql = $this->conexao->prepare(USUARIO_SQL::BUSCAR_CPF());
+        $sql->bindValue(1, $cpf);
+        $sql->execute();
+        $ver_cpf = $sql->fetch(\PDO::FETCH_ASSOC);
+
+        return $ver_cpf['contar_cpf'] == 0 ? false : true; // Primeiro retorna a linha 0, pois é a primeira linha e a coluna 'contar_cpf'
+        // Retiramos o index [0] porque agora estamos pegando direto a coluna contar_cpf, no caso vamos trabalhor com somente um
+        // FALSE não existe. Pode continuar (válido).
+        // TRUE existe CPF duplicado. NÃO deve continuar (inválido).
+    }
+
     public function ValidarLoginMODEL(string $login, int $status): null | array | bool
     {
 
@@ -64,7 +77,6 @@ class UsuarioMODEL extends Conexao // Serve para possuir as funções da Conexã
         $sql->bindValue(2, $status);
         $sql->execute();
         return $sql->fetch(\PDO::FETCH_ASSOC);
-
     }
 
     // Define um método público chamado FiltrarUsuarioMODEL
@@ -75,7 +87,7 @@ class UsuarioMODEL extends Conexao // Serve para possuir as funções da Conexã
         // Prepara uma consulta SQL usando a função FILTRAR_USUARIO da classe USUARIO_SQL
         // Isso cria um statement (declaração preparada) para ser executado com segurança
         $sql = $this->conexao->prepare(USUARIO_SQL::FILTRAR_USUARIO());
-        
+
         // Substitui o primeiro parâmetro (?) da query por "%$nome%"
         // O uso de % antes e depois permite que a busca encontre qualquer ocorrência parcial do nome
         // Exemplo: se $nome = "joão", a consulta buscará "%joão%" (pode encontrar "joaomario", "joãozinho", etc.)
@@ -175,14 +187,13 @@ class UsuarioMODEL extends Conexao // Serve para possuir as funções da Conexã
             if (count($tem_cidade) > 0) {
 
                 $idcidade = $tem_cidade[0]['id_cidade'];
-
             } else { // Se precisar cadastrar a cidade executa e irá verificar se existe o estado e se não existir irá cadastrar.
 
                 $id_estado = 0;
 
                 // 2 Passo: Verifica se o estado existe
                 $sql = $this->conexao->prepare(USUARIO_SQL::VERIFICAR_ESTADO_CADASTRADO());
-                
+
                 $sql->bindValue(1, $vo->getEstado());
 
                 $sql->execute();
@@ -190,22 +201,20 @@ class UsuarioMODEL extends Conexao // Serve para possuir as funções da Conexã
                 $tem_estado = $sql->fetchAll(\PDO::FETCH_ASSOC);
 
                 // Verifica se encontou o estado
-                if(count($tem_estado) > 0){
+                if (count($tem_estado) > 0) {
 
                     $id_estado = $tem_estado[0]['id'];
-
                 } else {
 
                     // Cadastra o estado
 
                     $sql = $this->conexao->prepare(USUARIO_SQL::CADASTRAR_ESTADO());
-                
+
                     $sql->bindValue(1, $vo->getEstado());
 
                     $sql->execute();
 
                     $id_estado = $this->conexao->lastInsertId();
-
                 }
 
                 $sql = $this->conexao->prepare(USUARIO_SQL::CADASTRAR_CIDADE());
@@ -221,7 +230,7 @@ class UsuarioMODEL extends Conexao // Serve para possuir as funções da Conexã
             }
 
             $sql = $this->conexao->prepare(USUARIO_SQL::CADASTRAR_ENDERECO());
-            
+
             $i = 1;
 
             $sql->bindValue($i++, $vo->getRua());
@@ -240,15 +249,14 @@ class UsuarioMODEL extends Conexao // Serve para possuir as funções da Conexã
             $this->conexao->commit();
 
             return 1;
-
         } catch (Exception $ex) {
 
             $this->conexao->rollback(); // Em caso de erro, volta todo o processo
 
             $vo->setErroTecnico($ex->getMessage()); // Setando o erro na $vo
-            
+
             parent::GravarErroLog($vo);
-            
+
             return -1;
         }
     }
@@ -294,9 +302,9 @@ class UsuarioMODEL extends Conexao // Serve para possuir as funções da Conexã
         // Prepara a consulta SQL que irá retornar os dados completos do usuário, 
         // incluindo informações pessoais, endereço, cidade, estado, empresa (se técnico) ou setor (se funcionário).
         $sql = $this->conexao->prepare(USUARIO_SQL::DETALHAR_USUARIO());
-        
+
         // Define o valor do parâmetro (o ID do usuário) para substituir o "?" na consulta
-        $sql->bindValue(1, $id); 
+        $sql->bindValue(1, $id);
 
         // Executa a consulta SQL no banco
         $sql->execute();
@@ -304,7 +312,6 @@ class UsuarioMODEL extends Conexao // Serve para possuir as funções da Conexã
         // Retorna o resultado como um array associativo (chaves com os nomes das colunas).
         // Usamos fetch() porque esperamos um único usuário, já que estamos filtrando por ID.
         return $sql->fetch(\PDO::FETCH_ASSOC);
-       
     }
 
 
@@ -373,14 +380,13 @@ class UsuarioMODEL extends Conexao // Serve para possuir as funções da Conexã
             if (count($tem_cidade) > 0) {
 
                 $idcidade = $tem_cidade[0]['id_cidade'];
-
             } else { // Se precisar cadastrar a cidade executa e irá verificar se existe o estado e se não existir irá cadastrar.
 
                 $id_estado = 0;
 
                 // 2 Passo: Verifica se o estado existe
                 $sql = $this->conexao->prepare(USUARIO_SQL::VERIFICAR_ESTADO_CADASTRADO());
-                
+
                 $sql->bindValue(1, $vo->getEstado());
 
                 $sql->execute();
@@ -388,22 +394,20 @@ class UsuarioMODEL extends Conexao // Serve para possuir as funções da Conexã
                 $tem_estado = $sql->fetchAll(\PDO::FETCH_ASSOC);
 
                 // Verifica se encontou o estado
-                if(count($tem_estado) > 0){
+                if (count($tem_estado) > 0) {
 
                     $id_estado = $tem_estado[0]['id'];
-
                 } else {
 
                     // Cadastra o estado
 
                     $sql = $this->conexao->prepare(USUARIO_SQL::CADASTRAR_ESTADO());
-                
+
                     $sql->bindValue(1, $vo->getEstado());
 
                     $sql->execute();
 
                     $id_estado = $this->conexao->lastInsertId();
-
                 }
 
                 $sql = $this->conexao->prepare(USUARIO_SQL::CADASTRAR_CIDADE());
@@ -419,7 +423,7 @@ class UsuarioMODEL extends Conexao // Serve para possuir as funções da Conexã
             }
 
             $sql = $this->conexao->prepare(USUARIO_SQL::ALTERAR_ENDERECO());
-            
+
             $i = 1;
             // Segue a ordem do SQL aonde possui o ALTERAR_ENDERECO
             $sql->bindValue($i++, $vo->getRua());
@@ -428,7 +432,7 @@ class UsuarioMODEL extends Conexao // Serve para possuir as funções da Conexã
 
             $sql->bindValue($i++, $vo->getCEP());
 
-            $sql->bindValue($i++, $idcidade); 
+            $sql->bindValue($i++, $idcidade);
 
             $sql->bindValue($i++, $vo->getEnderecoId());
 
@@ -438,15 +442,14 @@ class UsuarioMODEL extends Conexao // Serve para possuir as funções da Conexã
             $this->conexao->commit();
 
             return 1;
-
         } catch (Exception $ex) {
 
             $this->conexao->rollback(); // Em caso de erro, volta todo o processo
 
             $vo->setErroTecnico($ex->getMessage()); // Setando o erro na $vo
-            
+
             parent::GravarErroLog($vo);
-            
+
             return -1;
         }
     }
@@ -458,9 +461,70 @@ class UsuarioMODEL extends Conexao // Serve para possuir as funções da Conexã
         $sql->execute();
     }
 
+    // Novo método para verificar CPF com exceção do próprio usuário (ao alterar)
+    // Dentro da sua classe Usuário_Model
+
+    public function VerificarCPFDuplicadoEdicaoMODEL(string $cpf, int $id_usuario, UsuarioVO $vo): bool // 🚨 RECEBE O VO
+    {
+        try {
+            $sql = $this->conexao->prepare(USUARIO_SQL::VERIFICAR_CPF_CADASTRADO_COM_EXCECAO());
+            $sql->bindValue(1, $cpf);
+            $sql->bindValue(2, $id_usuario); // Passa o ID para ser EXCLUÍDO da busca
+
+            $sql->execute();
+
+            $contagem = $sql->fetchColumn();
+
+            // Retorna true se encontrou algum registro (CPF duplicado por OUTRO usuário)
+            return $contagem > 0;
+        } catch (\Exception $ex) {
+
+            // 🚨 AJUSTE AQUI: O VO já veio com a setFuncaoErro definida
+            // Agora só completamos com o Erro Técnico e o CodLogado antes de logar.
+
+            // Loga o erro técnico usando o VO que veio da Controller
+            $vo->setErroTecnico($ex->getMessage());
+
+            // Chama o método da classe pai (Conexao) para gravar o erro no log
+            parent::GravarErroLog($vo);
+
+            // Força um retorno TRUE (erro) para impedir o salvamento em caso de falha no banco
+            return true;
+        }
+    }
 
 
+    // Novo método para verificar EMAIL com exceção do próprio usuário (ao alterar)
+    // Dentro da sua classe Usuario_Model
+    public function VerificarEmailDuplicadoEdicaoMODEL(string $email, int $id_usuario, UsuarioVO $vo): bool // 🚨 RECEBE O VO
+    {
+        try {
 
+            $sql = $this->conexao->prepare(
+                USUARIO_SQL::VERIFICAR_EMAIL_CADASTRADO_COM_EXCECAO()
+            );
 
+            $sql->bindValue(1, $email);
+            $sql->bindValue(2, $id_usuario); // Exclui o próprio usuário
 
+            $sql->execute();
+
+            $contagem = $sql->fetchColumn();
+
+            // Retorna true se encontrou algum registro (EMAIL duplicado por OUTRO usuário)
+            return $contagem > 0;
+        } catch (\Exception $ex) {
+
+            // 🚨 O VO já veio preparado pela Controller
+            // Apenas complementamos com o erro técnico
+
+            $vo->setErroTecnico($ex->getMessage());
+
+            // Grava log usando o método da classe pai
+            parent::GravarErroLog($vo);
+
+            // Segurança: se deu erro no banco, BLOQUEIA
+            return true;
+        }
+    }
 }

@@ -11,6 +11,10 @@ use Src\VO\FuncionarioVO;
 
 $ctrl = new UsuarioCTRL;
 
+// 🔑 SEGREDO DO TOKEN -------------------------------------
+$segredo = 'Batata_Assada_123';
+// 🔑 SEGREDO DO TOKEN -------------------------------------
+
 if (isset($_POST['verificar_email_duplicado'])) {
 
     echo $ctrl->VerificarEmailDuplicadoCTRL($_POST['email']);
@@ -93,6 +97,10 @@ else if (isset($_POST['filtrar_usuario'])) {
                     // Pega o status atual do usuário (1 = ativo, 0 = inativo)
                     $situacao =  $item['status_usuario'];
 
+                    // 🔑 GERAR TOKEN ----------------
+                    $id = $item['id'];
+                    $token = md5($id . $segredo);
+                    // 🔑 GERAR TOKEN ----------------
                 ?>
                     <tr>
                         <!-- Nome do usuário -->
@@ -103,7 +111,7 @@ else if (isset($_POST['filtrar_usuario'])) {
                         <td><?= Util::MostrarTipoUsuario($item['tipo_usuario']) ?></td> <!-- Nesse caso vamos fazer uma método na Util para que apareça o tipo do usuário sem ser números definidos para adm, tec ou func. -->
 
                         <!-- Botão de alterar (Não tem função ainda) -->
-                        <td><a href="alterar_usuario.php?cod=<?= $item['id'] ?>" class="btn btn-warning btn-xs">Alterar</a></td>
+                        <td><a href="alterar_usuario.php?cod=<?= $id ?>&token=<?= $token ?>" class="btn btn-warning btn-xs">Alterar</a></td>
 
                         <!-- Switch de ativar/inativar usuário -->
                         <td>
@@ -128,6 +136,18 @@ else if (isset($_POST['filtrar_usuario'])) {
 <?php }
 } else if (isset($_POST['alterar_status_usuario'])) {
 
+    session_start(); // Inicia a sessão para acessar o ID do usuário logado
+
+    $idLogado = $_SESSION['cod'];
+    $idAlterar = $_POST['id_user'];
+
+    // Impede que o usuário altere o próprio status
+    if ($idLogado == $idAlterar) {
+        echo -12; // Código de erro para "não pode alterar próprio status"
+        exit;
+    }
+
+
     $vo = new UsuarioVO();
 
     $vo->setId($_POST['id_user']);
@@ -135,7 +155,7 @@ else if (isset($_POST['filtrar_usuario'])) {
     $vo->setStatus($_POST['status_user']);
 
     echo $ctrl->AlterarStatusCTRL($vo);
-} else if (isset($_GET['cod']) && is_numeric($_GET['cod'])) {
+} else if (isset($_GET['cod'])) {
     // Verifica se foi passado um parâmetro "cod" pela URL (GET) e se ele é numérico.
     // Exemplo de URL válida: pagina.php?cod=5  (certo)
     // Exemplo de URL válida: pagina.php?cod=0 ou pagina.php?cod=vazio  (errado)
@@ -146,14 +166,46 @@ else if (isset($_POST['filtrar_usuario'])) {
     // - Um array associativo com os dados do usuário, se o ID for válido e encontrado.
     // - Um array vazio, se o ID for válido, mas não encontrou nenhum usuário.
     // - Um valor inteiro (0), se o ID for inválido (vazio, zero ou negativo).
-    $dados = $ctrl->DetalharUsuarioCTRL($_GET['cod']);
 
+    // 1️⃣ Recebe o ID
+    $id = $_GET['cod'];
 
+    // 2️⃣ Valida o ID
+    if (empty($id) || !is_numeric($id)) {
+        Util::ChamarPagina('consultar_usuario');
+        exit;
+    }
+
+    // 3️⃣ Recebe token
+    $token_recebido = $_GET['token'] ?? null;
+
+    // 4️⃣ Gera o token esperado (igual ao da listagem)
+    $token_esperado = md5($id . $segredo);
+
+    // 5️⃣ Se token estiver errado → expulsa
+    if (empty($token_recebido) || $token_recebido !== $token_esperado) {
+        Util::ChamarPagina('consultar_usuario');
+        exit;
+    }
+
+    // $dados = $ctrl->DetalharUsuarioCTRL($_GET['cod']);
+    // 6️⃣ Busca dados do usuário
+    $dados = $ctrl->DetalharUsuarioCTRL($id);
+
+    // NOVO CÓDIGO TEMPORÁRIO PARA DEBUG:
+    // echo 'ID do Usuário Editado (PHP): ' . $dados['usuario_id'] . '<br>';
+    // echo 'ID do Endereço (PHP): ' . $dados['endereco_id'] . '<br>';
+    // ...
+
+    // 7️⃣ Se não retornou array OU veio vazio → expulsa
     // Verifica se o resultado NÃO é um array (ou seja, veio um número como 0) OU se o array está vazio.
     // Isso indica que o ID não é válido OU que não foi encontrado nenhum usuário com esse ID.
-    if (!is_array($dados) || empty($dados))
+    if (!is_array($dados) || empty($dados)) {
         Util::ChamarPagina('consultar_usuario'); // Redireciona de volta para a tela de consulta/listagem de usuários
+        exit;
+    }
 
+    // 8️⃣ Se for funcionário → carregar setores
     if ($dados['tipo_usuario'] == USUARIO_FUNCIONARIO)
         $setores = (new SetorCTRL)->ConsultarSetorCTRL();
 } else if (isset($_POST['btn_alterar'])) {
@@ -185,7 +237,7 @@ else if (isset($_POST['filtrar_usuario'])) {
     // Dados do Usuário
     $vo->setId($_POST['cod_usuario']);
     $vo->setTipo($_POST['tipo']);
-    $vo->setNome($_POST['nome']);
+    $vo->setNome($_POST['nome']); // o nome do campo do formulário é 'nome' e vem como chave no ajax
     $vo->setEmail($_POST['email']);
     $vo->setCpf($_POST['cpf']);
     $vo->setTelefone($_POST['telefone']);
@@ -198,13 +250,65 @@ else if (isset($_POST['filtrar_usuario'])) {
     $vo->setCidade($_POST['cidade']);
     $vo->setEstado($_POST['estado']);
 
+    // 🚨 2. VALIDAÇÃO DE DUPLICIDADE DO CPF AQUI! 🚨
+
+    $cpf_a_validar = $vo->getCPF();
+    $id_do_usuario = $vo->getID();
+
+    // Chama o método da Controller que verifica o CPF, exceto o do próprio usuário.
+    // Atenção: Esta função da Controller não precisa do VO aqui, pois ela mesma o cria 
+    // e o configura (setCodLogado e setFuncaoErro) antes de chamar o Model, como combinamos.
+    $ret_duplicidade = $ctrl->VerificarCPFDuplicadoEdicaoCTRL($cpf_a_validar, $id_do_usuario);
+
+    // Se $ret_duplicidade for TRUE, o CPF já existe em outro usuário ou houve erro no banco.
+    if ($ret_duplicidade === true) {
+        // Usa o código de erro que o seu AJAX já usa para CPF duplicado.
+        echo -9;
+        exit; // Impede o restante do código (a alteração) de ser executado
+    }
+
     $ret = $ctrl->AlterarUsuarioCTRL($vo);
     echo $ret;
-} else if(isset($_POST['btn_logar'])){
+} else if (isset($_POST['btn_logar'])) {
 
     $login = $_POST['login_usuario'];
     $senha = $_POST['senha_usuario'];
 
     $ret = $ctrl->ValidarLoginCTRL($login, $senha);
     // echo $ret;
+} else if (isset($_POST['verificar_cpf'])) {
+
+    echo $ctrl->VerificarCPFDuplicadoCTRL($_POST['cpf']);
+} else if (isset($_POST['verificar_cpf_edicao'])) { // 🆕 NOVO: Bloco para verificação na edição
+
+    $cpf = $_POST['cpf'];
+    $id_usuario = $_POST['id_usuario'];
+
+    // Chama o novo método do Controller que usa a nova lógica do Model (com exceção do ID)
+    echo $ctrl->VerificarCPFDuplicadoEdicaoCTRL($cpf, $id_usuario);
+} //-----------------------------------
+// ------------------------------------
+// Para mudar senha do admin
+else if (isset($_POST['verificar_senha_atual'])) {
+
+    session_start();
+
+    echo $ctrl->VerificarSenhaAtualSessaoCTRL($_POST['senha']);
 }
+else if (isset($_POST['alterar_senha_atual'])) {
+
+    session_start();
+
+    echo $ctrl->AlterarSenhaSessaoCTRL($_POST['nova_senha']);
+} 
+// ------------------------------------
+// Verificar EMAIL duplicado (edição)
+else if (isset($_POST['verificar_email_edicao'])) {
+
+    $email = $_POST['email'];
+    $id_usuario = $_POST['id_usuario'];
+
+    // Chama o método da Controller (com exceção do próprio usuário)
+    echo $ctrl->VerificarEmailDuplicadoEdicaoCTRL($email, $id_usuario);
+}
+

@@ -49,7 +49,7 @@ include_once dirname(__DIR__, 3) . '/vendor/autoload.php';
                     <div class="card-body">
                         <form method="post" action="remover_equipamento.php">
                             <input type="hidden" value="tela_remover" id="tela">
-                            
+
                             <div class="form-group">
 
                                 <label>Setor</label>
@@ -61,15 +61,16 @@ include_once dirname(__DIR__, 3) . '/vendor/autoload.php';
 
                             </div>
 
-                            <button class="btn-btn-botaoazul" name="btn_gravar">Procurar</button>
+                            <!-- <button class="btn-btn-botaoazul" name="btn_gravar">Procurar</button> -->
 
                         </form>
 
                     </div>
                     <hr>
-                    <div class="card-body">
+                    <div class="card-body" id="divResultado" style="display: none;"> <!-- Item para esconder o campo, cria uma id e faça isso id="divResultado" style="display: none;" -->
 
-                        <div class="card" id="divResultado" style="display: none;"> <!-- Item para esconder o campo, cria uma id e faça isso id="divResultado" style="display: none;" -->
+
+                        <div class="card">
                             <div class="card-header bg-light"><!-- Adiciona um tom de cinza claro -->
 
                                 <h6 class="card-title">Lista de equipamentos deste setor</h6>
@@ -81,9 +82,9 @@ include_once dirname(__DIR__, 3) . '/vendor/autoload.php';
                                     <div class="col-12"> <!-- Largura da tabela -->
                                         <div class="card"> <!-- Contornos da tabela? -->
 
-
                                             <div class="card-body table-responsive p-0">
                                                 <table id="tableResult" class="table table-hover table-bordered table-striped"> <!-- Configura a tabela, altera as cores das linhas (Cinza e outra Branca) e configura para escurecer mais quando passar o mouse em cima da linha-->
+
 
 
                                                 </table>
@@ -106,6 +107,10 @@ include_once dirname(__DIR__, 3) . '/vendor/autoload.php';
             <!-- /.content -->
         </div>
 
+        <!-- Já que usa pelo AJAX não precisa do form -->
+
+        <?php include_once 'modais/excluir.php' ?>
+
         <!-- /.content-wrapper -->
 
         <?php include_once PATH . 'Template/_includes/_footer.php'; ?>
@@ -123,7 +128,7 @@ include_once dirname(__DIR__, 3) . '/vendor/autoload.php';
     include_once PATH . 'Template/_includes/_scripts.php';
     include_once PATH . 'Template/_includes/_msg.php';
     ?>
-    
+
     <script src="../../Resource/ajax/setor_ajax.js"></script>
     <script src="../../Resource/ajax/equipamento_ajax.js"></script>
     <script>

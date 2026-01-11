@@ -103,6 +103,7 @@ class Util
     {
 
         $especiais = array(".", ",", ";", "!", "@", "#", "%", "¨", "*", "(", ")", "+", "-", "=", "§", "$", "|", "\\", ":", "/", "<", ">", "?", "{", "}", "[", "]", "&", "'", '"', "´", "`", "?", "“", "”", '$', "'", "'", '  ');
+        
         // $especiais = array(
         //     "`", "~", "!", "@", "#", "$", "%", "^", "&", "*", "(", ")", "-", "_", 
         //     "=", "+", "[", "]", "{", "}", "\\", "|", ";", ":", "'", "\"", "‘", "’", 
@@ -126,6 +127,14 @@ class Util
 
             case SITUACAO_INATIVO:
                 $situacao = '<strong style="color: #FF0000;">INATIVO</strong>';
+                break;
+
+            case SITUACAO_ATIVO_E_ALOCADO:
+                $situacao = '<strong style="color: #dbd307ff;">ATIVO/ALOCADO</strong>';
+                break;
+                
+            case SITUACAO_INATIVAVEL:
+                $situacao = '<strong style="color: #2da8ec;">INATIVÁVEL</strong>';
                 break;
         }
 
@@ -169,5 +178,74 @@ class Util
     public static function VerificarSenha($senha_digitada, $senha_hash): bool
     {
         return password_verify($senha_digitada, $senha_hash);
+    }
+
+    // Parte do JWT
+    // O usuario vai validar se o dados do email e senha existem, se existir cria o claims(os dados usuario, as informações que eu quero armazenar e transmitir)
+    public static function CreateTokenAuthentication(array $dados_user) // Então mandamos um array com os dados do usuario
+    {
+        // HEADER
+        $header = [
+            'typ' => 'JWT',
+            'alg' => 'HS256'
+        ];
+
+        // PAYLOAD
+        $payload = $dados_user;
+
+        // Transformo eles em JSON com json_encode para um string
+        $header = json_encode($header);
+        $payload = json_encode($payload);
+
+        // Atualizo eles para base64_encode codificando
+        $header = base64_encode($header);
+        $payload = base64_encode($payload);
+
+        // Assinatura
+        $sign = hash_hmac(
+            "sha256",
+            $header . '.' . $payload,
+            SECRET,
+            true
+        );
+
+        // Resultado
+        $sign = base64_encode($sign);
+        $token = $header . '.' . $payload . '.' . $sign;
+        return $token;
+    }
+
+    // Parte do JWT para autenticar o acesso
+    public static function AuthenticationTokenAccess()
+    {
+        //Recupera todo o cabeçalho da requisição
+        $http_header = apache_request_headers();
+        //Se n for nulo
+        if (
+            $http_header['Authorization'] != null &&
+            str_contains($http_header['Authorization'], '.')
+            // str_contains só funciona na versão 8 do php, ela checa se naquele conteúdo tem um ponto
+        ) :
+            //quebra o bearer(autenticação de token)
+            $bearer = explode(' ', $http_header['Authorization']); // Ele quebra o espaço no conteudo Authorization
+            $token = explode('.', $bearer[1]); // Quebra em partes o token em Header, Payload e Signature
+            //Quebrando os valores e jogango em seus significados
+            $header = $token[0];
+            $payload = $token[1];
+            $sign = $token[2];
+            //Faz a criptografia novamente para ver se bate com a chave
+            $valid = hash_hmac(
+                'sha256',
+                $header . '.' . $payload,
+                SECRET,
+                true
+            );
+            $valid = base64_encode($valid);
+            if ($valid === $sign)
+                return true;
+            else
+                return false;
+        endif;
+        return false;
     }
 }

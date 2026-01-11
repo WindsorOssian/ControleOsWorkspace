@@ -1,4 +1,9 @@
 <?php
+include_once dirname(__DIR__, 3) . '/vendor/autoload.php';
+
+use Src\Public\Util;
+
+Util::VerificarLogado();
 include_once dirname(__DIR__, 2) . '/Resource/dataview/usuario_dataview.php';
 ?>
 <!DOCTYPE html>
@@ -65,13 +70,13 @@ include_once dirname(__DIR__, 2) . '/Resource/dataview/usuario_dataview.php';
                                     <div class="row">
                                         <div class="form-group col-md-9">
                                             <label>Nome</label>
-                                            <input type="text" name="nome" id="nome" class="form-control obg" placeholder="Digite aqui o Nome...">
+                                            <input maxlength="50" type="text" onblur="validarNome($(this))" name="nome_usuario" id="nome_usuario" class="form-control obg" placeholder="Digite aqui o Nome...">
 
                                         </div>
 
                                         <div class="form-group col-md-3">
                                             <label>Telefone</label>
-                                            <input type="text" name="telefone" id="telefone" class="form-control cel num obg" placeholder="Digite aqui o Telefone...">
+                                            <input maxlength="18" type="text" name="telefone" id="telefone" class="form-control cel num obg" placeholder="Digite o telefone com DDD (mínimo 10 dígitos)...">
 
                                         </div>
                                     </div>
@@ -80,13 +85,13 @@ include_once dirname(__DIR__, 2) . '/Resource/dataview/usuario_dataview.php';
                                     <div class="row">
                                         <div class="form-group col-md-6">
                                             <label>CPF</label>
-                                            <input type="text" onblur="validarCpf(this.value)" name="cpf" id="cpf" class="form-control cpf num obg" placeholder="Digite aqui o CPF...">
+                                            <input maxlength="11" type="text" onblur="VerificarCPFDuplicado(this.value)" name="cpf" id="cpf" class="form-control cpf num obg" placeholder="Digite aqui o CPF...">
 
                                         </div>
 
                                         <div class="form-group col-md-6">
                                             <label>E-mail</label>
-                                            <input onchange="VerificarEmailDuplicado(this.value)" type="text" name="email" id="email" class="form-control obg" placeholder="Digite aqui o E-mail...">
+                                            <input maxlength="50" onchange="VerificarEmailDuplicado(this.value)" type="text" name="email" id="email" class="form-control obg" placeholder="Digite aqui o E-mail...">
                                             <!-- onblur sempre vai disparar o evento quando tira o foco -->
                                             <!-- onchange é disparado quando o valor do elemento é alterado -->
                                         </div>
@@ -110,7 +115,7 @@ include_once dirname(__DIR__, 2) . '/Resource/dataview/usuario_dataview.php';
                                 <div id="divUsuarioTecnico" style="display: none;">
 
                                     <label>Nome da empresa</label>
-                                    <input type="text" name="empresa" id="empresa" class="form-control" placeholder="Digite aqui o Nome da Empresa...">
+                                    <input maxlength="45" type="text" name="empresa" id="empresa" class="form-control" placeholder="Digite aqui o Nome da Empresa...">
                                     <br>
 
                                 </div>
@@ -118,19 +123,19 @@ include_once dirname(__DIR__, 2) . '/Resource/dataview/usuario_dataview.php';
                                 <div id="divDadosEndereco" style="display: none;">
 
                                     <label>CEP</label>
-                                    <input type="text" onblur="pesquisaCep(this.value)" name="cep" id="cep" class="form-control cep num obg" placeholder="Digite aqui o CEP...">
+                                    <input maxlength="8" type="text" onblur="pesquisaCep(this.value)" name="cep" id="cep" class="form-control cep num obg" placeholder="Digite aqui o CEP...">
                                     <br>
 
                                     <div class="row">
                                         <div class="form-group col-md-6">
                                             <label>Rua</label>
-                                            <input type="text" name="rua" id="rua" class="form-control obg" placeholder="Digite aqui a Rua...">
+                                            <input maxlength="45" type="text" onblur="validarRua($(this))" name="rua" id="rua" class="form-control obg" placeholder="Digite aqui a Rua e o número da casa...">
 
                                         </div>
 
                                         <div class="form-group col-md-6">
                                             <label>Bairro</label>
-                                            <input type="text" name="bairro" id="bairro" class="form-control obg" placeholder="Digite aqui o Bairro...">
+                                            <input maxlength="45" type="text" onblur="validarBairro($(this))" name="bairro" id="bairro" class="form-control obg" placeholder="Digite aqui o Bairro...">
 
                                         </div>
                                     </div>
@@ -139,13 +144,13 @@ include_once dirname(__DIR__, 2) . '/Resource/dataview/usuario_dataview.php';
                                     <div class="row">
                                         <div class="form-group col-md-6">
                                             <label>Estado</label>
-                                            <input type="text" disabled name="estado" id="estado" class="form-control obg" placeholder="Digite o CEP(preenchimento automático)">
+                                            <input maxlength="45" type="text" onblur="validarEstado($(this))" disabled name="estado" id="estado" class="form-control obg" placeholder="Digite o CEP(preenchimento automático)">
 
                                         </div>
 
                                         <div class="form-group col-md-6">
                                             <label>Cidade</label>
-                                            <input type="text" disabled name="cidade" id="cidade" class="form-control obg" placeholder="Digite o CEP(preenchimento automático)">
+                                            <input maxlength="45" type="text" onblur="validarCidade($(this))" disabled name="cidade" id="cidade" class="form-control obg" placeholder="Digite o CEP(preenchimento automático)">
 
                                         </div>
                                     </div>
@@ -189,6 +194,12 @@ include_once dirname(__DIR__, 2) . '/Resource/dataview/usuario_dataview.php';
     <script src="../../Template/mask/mask.js"></script>
     <script src="../../Resource/ajax/usuario_ajax.js"></script>
     <script src="../../Resource/ajax/setor_ajax.js"></script>
+
+    <script src="../../Resource/js/enterFocus.js"></script>
+    <script>
+        ativarEnterParaProximoCampo(); // Pode passar seletor personalizado se quiser
+    </script>
+    
 
 </body>
 

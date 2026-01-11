@@ -11,6 +11,12 @@ include_once dirname(__DIR__, 3) . '/vendor/autoload.php';
 
 $ctrl = new EquipamentoCTRL; // Deixa controle global
 
+// 🔑 DEFINIÇÃO DO SEGREDO (SALT)
+// Esta chave deve ser a mesma usada em todos os locais onde o token é gerado/validado.
+// Para melhor segurança, defina esta variável em um arquivo de configuração global.
+$segredo = 'Batata_Assada_123';
+//------------------------------
+// Fim do bloco de definição do segredo
 
 if (isset($_POST['btn_gravar']) && $_POST['btn_gravar'] == 'cadastrar') {
 
@@ -86,7 +92,19 @@ if (isset($_POST['btn_gravar']) && $_POST['btn_gravar'] == 'cadastrar') {
         </thead>
         <tbody>
 
-            <?php foreach ($equipamentos as $item) { ?>
+            <?php foreach ($equipamentos as $item) {
+                // Porque eu preciso colocar isso aqui ?
+                if ($item['esta_alocado'] == 1 && $item['situacao'] == SITUACAO_ATIVO) {
+                    $item['situacao'] = SITUACAO_ATIVO_E_ALOCADO;
+                } 
+                
+                // 🔑 INÍCIO: CÁLCULO E GERAÇÃO DO TOKEN PARA O LINK
+                $id_equipamento = $item['equipamento_id'];
+                $token_gerado = md5($id_equipamento . $segredo); 
+                // 🔑 FIM: CÁLCULO E GERAÇÃO DO TOKEN
+                
+                
+                ?>
                 <tr>
                     <td><?= $item['nome_tipo'] ?></td>
                     <td><?= $item['nome_modelo'] ?></td>
@@ -97,7 +115,7 @@ if (isset($_POST['btn_gravar']) && $_POST['btn_gravar'] == 'cadastrar') {
                         <!-- <button class="btn btn-warning btn-xs" name="btn_alterar">Alterar</button> -->
                         <!-- <button class="btn btn-danger btn-xs" name="btn_excluir">Excluir</button> -->
                         <!-- a href="equipamento.php?id={abrephp} $item['equipamento_id'] ?>" -->
-                        <a href="equipamento.php?id=<?= $item['equipamento_id'] ?>" class="btn btn-warning btn-xs" name="btn_alterar">Alterar</a>
+                        <a href="equipamento.php?id=<?= $item['equipamento_id'] ?>&token=<?= $token_gerado ?>" class="btn btn-warning btn-xs" name="btn_alterar">Alterar</a>
 
                         <?php if ($item['esta_alocado'] == 0 && $item['situacao'] != SITUACAO_DESCARTADO) { ?>
                             <a href="#" data-toggle="modal" data-target="#modal-descarte" onclick="CarregarDescarte('<?= $item['equipamento_id'] ?>', '<?= $item['nome_tipo'] . ' / ' . $item['nome_modelo'] . ' / ' . $item['identificacao'] ?>')" class="btn btn-danger btn-xs" name="btn_excluir">Descarte</a>
@@ -114,12 +132,54 @@ if (isset($_POST['btn_gravar']) && $_POST['btn_gravar'] == 'cadastrar') {
 
 <?php } else if (isset($_GET['id'])) {
 
+    $id = $_GET['id'];
+
+    // 1️⃣ Verifica ID primeiro
+    if (empty($id) || !is_numeric($id)) {
+        Util::ChamarPagina('consultar_equipamento');
+        exit;
+    }
+
+    // ==============================================================
+    // 🔒 INÍCIO DA PROTEÇÃO CONTRA ALTERAÇÃO DE URL (TOKEN/HASH)
+    // ==============================================================
+
+    $token_recebido = $_GET['token'] ?? null;
+    $token_esperado = md5($id . $segredo); // Calcula o hash esperado
+
+
+    // Se não veio token ou se o token não bate com o ID recebido (ID foi alterado)
+    if (empty($token_recebido) || $token_recebido !== $token_esperado) {
+        Util::ChamarPagina('consultar_equipamento');
+        exit;
+    }
+    // ==============================================================
+    // FIM DA PROTEÇÃO
+    // ==============================================================
+
+
+    // ❌ Se ID estiver vazio
+    // if (empty($id)) {
+    //     Util::ChamarPagina('consultar_equipamento');
+        
+    // }
+
+    // // ❌ Se ID não for numérico
+    // if (!is_numeric($id)) {
+    //     Util::ChamarPagina('consultar_equipamento');
+    // }
+
     $equipamento = $ctrl->DetalharEquipamentoCTRL($_GET['id']);
     // $equipamento recebe aquilo que está vindo do $ctrl, detalharequipamentoctrl passando o que está chegando via get no id
 
     if (empty($equipamento))
-        Util::ChamarPagina('consultar_equipamento'); // Se ele estiver vazio vai voltar para teça de consultar_equipamento
+        Util::ChamarPagina('consultar_equipamento'); // Se ele estiver vazio vai voltar para tela de consultar_equipamento
     // Quando ele retorna é um array, quando não retorna uma string
+
+    // ❌ Bloquear alterações em IDs específicos (opcional)
+    // if ($id != $equipamento['id']) {
+    //     Util::ChamarPagina('consultar_equipamento');
+    // }
 
 } else if (isset($_POST['btn_gravar']) && $_POST['btn_gravar'] == 'alterar') {
 
@@ -163,7 +223,7 @@ if (isset($_POST['btn_gravar']) && $_POST['btn_gravar'] == 'cadastrar') {
 ?>
 
     <select class="form-control obg">
-        <option value="">Selecione</option>
+        <option value="">Selecione...</option>
         <?php foreach ($equipamentos as $item) { ?>
             <option value="<?= $item['equipamento_id'] ?>"><?= 'Identificação: ' . $item['identificacao'] . '/' . $item['nome_tipo'] . '/' . $item['nome_modelo'] ?></option>
         <?php } ?>
@@ -198,9 +258,9 @@ if (isset($_POST['btn_gravar']) && $_POST['btn_gravar'] == 'cadastrar') {
             <?php foreach ($equipamentos as $item) { ?>
                 <tr>
                     <td><?= 'Identificação: ' . $item['identificacao'] . '/' . $item['nome_tipo'] . '/' . $item['nome_modelo'] ?></td>
-                    <td><?= $item['data_alocar'] ?></td>
+                    <td><?= date('d/m/Y', strtotime($item['data_alocar'])) ?></td>
                     <td>
-                        <a href="#" data-target="#modal-excluir" data-toggle="modal" onclick="CarregarExcluir('<?= $item['alocar_id'] ?>', '<?= 'Identificação: ' . $item['identificacao'] . '/' . $item['nome_tipo'] . '/' . $item['nome_modelo'] ?>')" class="btn btn-danger btn-xs">Remover do setor</a>
+                        <a href="#" data-toggle="modal" data-target="#modal-excluir" onclick="CarregarExcluir('<?= $item['alocar_id'] ?>', '<?= 'Identificação: ' . $item['identificacao'] . '/' . $item['nome_tipo'] . '/' . $item['nome_modelo'] ?>')" class="btn btn-danger btn-xs">Remover do setor</a>
                     </td>
 
 
@@ -211,7 +271,7 @@ if (isset($_POST['btn_gravar']) && $_POST['btn_gravar'] == 'cadastrar') {
 
 
 
-<?php } else if(isset($_POST['btn_excluir']) && $_POST['btn_excluir'] == 'remover_equipamento') {
+<?php } else if (isset($_POST['btn_excluir']) && $_POST['btn_excluir'] == 'remover_equipamento') {
 
     $vo = new AlocarVO();
 
@@ -220,5 +280,4 @@ if (isset($_POST['btn_gravar']) && $_POST['btn_gravar'] == 'cadastrar') {
     $ret = $ctrl->RemoverEquipamentoSetorCTRL($vo);
 
     echo $ret;
-
 }

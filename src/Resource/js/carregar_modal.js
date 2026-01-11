@@ -30,3 +30,8 @@ function CarregarModeloEquipamento(id, nome)
     $("#id_alterar").val(id);
     
 }
+// Preciso disso para alterar o setor, por algum motivo as outras opções que tenho não funcionam para carregar, algo haver com <select>
+function CarregarSetor(id, nome){
+    $("#id_alterar").val(id);
+    $("#setor_alterar").val(nome);
+}

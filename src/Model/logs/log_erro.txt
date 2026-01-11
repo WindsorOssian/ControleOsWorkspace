@@ -460,3 +460,99 @@ Hora do erro: 12:53
 Código do logado: 7
 Função do erro: AbrirChamado
 Erro técnico: SQLSTATE[42000]: Syntax error or access violation: 1064 You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '= id = '8'' at line 3
+------------------------------------------
+Data do erro: 23/09/2025
+Hora do erro: 21:29
+Código do logado: 1
+Função do erro: CadastrarTipoEquipamento
+Erro técnico: SQLSTATE[42000]: Syntax error or access violation: 1305 PROCEDURE db_controleos.proc_tipo_cadastrar does not exist
+------------------------------------------
+Data do erro: 07/10/2025
+Hora do erro: 15:38
+Código do logado: 1
+Função do erro: ExcluirSetor
+Erro técnico: SQLSTATE[23000]: Integrity constraint violation: 1451 Cannot delete or update a parent row: a foreign key constraint fails (`db_controleos`.`tb_alocar`, CONSTRAINT `fk_tb_alocar_tb_setor1` FOREIGN KEY (`setor_id`) REFERENCES `tb_setor` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION)
+------------------------------------------
+Data do erro: 08/10/2025
+Hora do erro: 16:22
+Código do logado: 1
+Função do erro: ExcluirSetor
+Erro técnico: SQLSTATE[23000]: Integrity constraint violation: 1451 Cannot delete or update a parent row: a foreign key constraint fails (`db_controleos`.`tb_alocar`, CONSTRAINT `fk_tb_alocar_tb_setor1` FOREIGN KEY (`setor_id`) REFERENCES `tb_setor` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION)
+------------------------------------------
+Data do erro: 08/10/2025
+Hora do erro: 16:32
+Código do logado: 1
+Função do erro: ExcluirSetor
+Erro técnico: SQLSTATE[23000]: Integrity constraint violation: 1451 Cannot delete or update a parent row: a foreign key constraint fails (`db_controleos`.`tb_alocar`, CONSTRAINT `fk_tb_alocar_tb_setor1` FOREIGN KEY (`setor_id`) REFERENCES `tb_setor` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION)
+------------------------------------------
+Data do erro: 08/10/2025
+Hora do erro: 21:35
+Código do logado: 1
+Função do erro: ExcluirSetor
+Erro técnico: SQLSTATE[23000]: Integrity constraint violation: 1451 Cannot delete or update a parent row: a foreign key constraint fails (`db_controleos`.`tb_alocar`, CONSTRAINT `fk_tb_alocar_tb_setor1` FOREIGN KEY (`setor_id`) REFERENCES `tb_setor` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION)
+------------------------------------------
+Data do erro: 08/10/2025
+Hora do erro: 21:48
+Código do logado: 1
+Função do erro: ExcluirSetor
+Erro técnico: SQLSTATE[23000]: Integrity constraint violation: 1451 Cannot delete or update a parent row: a foreign key constraint fails (`db_controleos`.`tb_alocar`, CONSTRAINT `fk_tb_alocar_tb_setor1` FOREIGN KEY (`setor_id`) REFERENCES `tb_setor` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION)
+------------------------------------------
+Data do erro: 29/10/2025
+Hora do erro: 19:08
+Código do logado: 1
+Função do erro: ExcluirSetor
+Erro técnico: SQLSTATE[23000]: Integrity constraint violation: 1451 Cannot delete or update a parent row: a foreign key constraint fails (`db_controleos`.`tb_alocar`, CONSTRAINT `fk_tb_alocar_tb_setor1` FOREIGN KEY (`setor_id`) REFERENCES `tb_setor` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION)
+------------------------------------------
+Data do erro: 03/11/2025
+Hora do erro: 07:55
+Código do logado: 5
+Função do erro: AlterarUsuario
+Erro técnico: SQLSTATE[HY000]: General error: 1205 Lock wait timeout exceeded; try restarting transaction
+------------------------------------------
+Data do erro: 03/11/2025
+Hora do erro: 07:55
+Código do logado: 5
+Função do erro: AlterarUsuario
+Erro técnico: SQLSTATE[HY000]: General error: 1205 Lock wait timeout exceeded; try restarting transaction
+------------------------------------------
+Data do erro: 03/11/2025
+Hora do erro: 07:59
+Código do logado: 5
+Função do erro: AlterarUsuario
+Erro técnico: SQLSTATE[HY000]: General error: 1205 Lock wait timeout exceeded; try restarting transaction
+------------------------------------------
+Data do erro: 28/11/2025
+Hora do erro: 15:25
+Código do logado: 1
+Função do erro: ExcluirSetor
+Erro técnico: SQLSTATE[23000]: Integrity constraint violation: 1451 Cannot delete or update a parent row: a foreign key constraint fails (`db_controleos`.`tb_alocar`, CONSTRAINT `fk_tb_alocar_tb_setor1` FOREIGN KEY (`setor_id`) REFERENCES `tb_setor` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION)
+------------------------------------------
+Data do erro: 28/11/2025
+Hora do erro: 15:25
+Código do logado: 1
+Função do erro: ExcluirSetor
+Erro técnico: SQLSTATE[23000]: Integrity constraint violation: 1451 Cannot delete or update a parent row: a foreign key constraint fails (`db_controleos`.`tb_alocar`, CONSTRAINT `fk_tb_alocar_tb_setor1` FOREIGN KEY (`setor_id`) REFERENCES `tb_setor` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION)
+------------------------------------------
+Data do erro: 28/11/2025
+Hora do erro: 15:25
+Código do logado: 1
+Função do erro: ExcluirSetor
+Erro técnico: SQLSTATE[23000]: Integrity constraint violation: 1451 Cannot delete or update a parent row: a foreign key constraint fails (`db_controleos`.`tb_alocar`, CONSTRAINT `fk_tb_alocar_tb_setor1` FOREIGN KEY (`setor_id`) REFERENCES `tb_setor` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION)
+------------------------------------------
+Data do erro: 02/12/2025
+Hora do erro: 17:54
+Código do logado: 12
+Função do erro: ExcluirTipoEquipamento
+Erro técnico: SQLSTATE[23000]: Integrity constraint violation: 1451 Cannot delete or update a parent row: a foreign key constraint fails (`db_controleos`.`tb_equipamento`, CONSTRAINT `fk_tb_equipamento_tb_tipo1` FOREIGN KEY (`tipo_id`) REFERENCES `tb_tipo` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION)
+------------------------------------------
+Data do erro: 03/12/2025
+Hora do erro: 14:11
+Código do logado: 12
+Função do erro: ExcluirSetor
+Erro técnico: SQLSTATE[23000]: Integrity constraint violation: 1451 Cannot delete or update a parent row: a foreign key constraint fails (`db_controleos`.`tb_alocar`, CONSTRAINT `fk_tb_alocar_tb_setor1` FOREIGN KEY (`setor_id`) REFERENCES `tb_setor` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION)
+------------------------------------------
+Data do erro: 16/12/2025
+Hora do erro: 08:44
+Código do logado: 1
+Função do erro: ExcluirTipoEquipamento
+Erro técnico: SQLSTATE[23000]: Integrity constraint violation: 1451 Cannot delete or update a parent row: a foreign key constraint fails (`db_controleos`.`tb_equipamento`, CONSTRAINT `fk_tb_equipamento_tb_tipo1` FOREIGN KEY (`tipo_id`) REFERENCES `tb_tipo` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION)

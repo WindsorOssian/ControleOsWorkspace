@@ -61,7 +61,7 @@ class ModeloEquipamentoMODEL extends Conexao // Serve para possuir as funções 
             $sql->execute();
             return 1;
         } catch (Exception $ex) {
-            echo $ex->getMessage();
+           // echo $ex->getMessage();
             return -1;
         }
     }
@@ -77,7 +77,7 @@ class ModeloEquipamentoMODEL extends Conexao // Serve para possuir as funções 
             $sql->execute();
             return 1;
         } catch (Exception $ex){
-            echo $ex->getMessage();
+          // echo $ex->getMessage();
             return -1;
         }
     }

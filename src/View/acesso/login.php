@@ -1,4 +1,5 @@
 <?php
+
 include_once dirname(__DIR__, 2) . '/Resource/dataview/usuario_dataview.php';
 ?>
 <!DOCTYPE html>
@@ -13,7 +14,7 @@ include_once dirname(__DIR__, 2) . '/Resource/dataview/usuario_dataview.php';
 <body class="hold-transition login-page">
     <div class="login-box">
         <div class="login-logo">
-            <h3>Controle de Chamados</h3>
+            <h3>Controle Administrador</h3>
         </div>
         <!-- /.login-logo -->
         <div class="card">
@@ -22,7 +23,7 @@ include_once dirname(__DIR__, 2) . '/Resource/dataview/usuario_dataview.php';
 
                 <form id="formLOG" method="post">
                     <div class="input-group mb-3">
-                        <input id="login_usuario" name="login_usuario" class="form-control obg" placeholder="Digite seu CPF...">
+                        <input maxlength="12" id="login_usuario" name="login_usuario" class="form-control obg" placeholder="Digite seu CPF...">
                         <div class="input-group-append">
                             <div class="input-group-text">
                                 <span class="fas fa-lock"></span>
@@ -30,10 +31,10 @@ include_once dirname(__DIR__, 2) . '/Resource/dataview/usuario_dataview.php';
                         </div>
                     </div>
                     <div class="input-group mb-3">
-                        <input id="senha_usuario" name="senha_usuario" type="password" class="form-control obg" placeholder="Sua senha...">
+                        <input maxlength="12" id="senha_usuario" name="senha_usuario" type="password" class="form-control obg" placeholder="Sua senha...">
                         <div class="input-group-append">
                             <div class="input-group-text">
-                                <span class="fas fa-lock"></span>
+                                 <span class="toggle-eye" data-toggle-password="senha_usuario"> <i class="fa fa-eye"></i> </span>
                             </div>
                         </div>
                     </div>
@@ -60,7 +61,10 @@ include_once dirname(__DIR__, 2) . '/Resource/dataview/usuario_dataview.php';
     ?>
 
     <script src="../../Resource/ajax/usuario_ajax.js"></script>
-
+    <script>
+        ativarEnterParaProximoCampo();
+        ativarToggleSenha();
+    </script>
 </body>
 
 </html>

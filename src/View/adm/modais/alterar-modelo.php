@@ -16,7 +16,7 @@
                 <div class="form-group">
 
                     <label>Nome do modelo</label>
-                    <input class="form-control obg" placeholder="Digite aqui..." name="modelo_alterar" id="modelo_alterar" onkeypress="FocarCampoTravar(event, 'btn_alterar')">
+                    <input maxlength="30" class="form-control obg" placeholder="Digite aqui..." name="modelo_alterar" id="modelo_alterar" onkeypress="FocarCampoTravar(event, 'btn_alterar')">
                     <!-- Onkeypress é um evento do js é algo reservado-->
 
                 </div>

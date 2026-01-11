@@ -17,7 +17,7 @@ include_once dirname(__DIR__, 3) . '/vendor/autoload.php';
 
         <?php
         include_once PATH . 'Template/_includes/_topo.php';
-        include_once PATH . 'Template/_Includes/_menu.php';
+        include_once PATH . 'Template/_includes/_menu.php';
         ?>
 
         <!-- Content Wrapper. Contains page content -->
@@ -80,9 +80,6 @@ include_once dirname(__DIR__, 3) . '/vendor/autoload.php';
                                                 <table class="table table-hover table-bordered table-striped" id="tableResult"><!-- Configura a tabela -->
                                                     <!-- Então após o SWITCH CASE da Util.php e configurar a tabela do usuario_dataview.php, tiramos o conteúdo da tabela aqui. -->
                                                     <!-- Tudo será renderizado por causa do id="tableResult" com a utilização do JS -->
-
-
-
 
                                                 </table>
                                             </div>

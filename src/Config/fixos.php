@@ -11,6 +11,13 @@ define('PATH', $_SERVER['DOCUMENT_ROOT'] . '/ControleOs/src/');
 const SITUACAO_ATIVO = 1;  // int
 const SITUACAO_INATIVO = 0; // int
 const SITUACAO_DESCARTADO = 0; // smallint
+const SITUACAO_ATIVO_E_ALOCADO = 3;
+const SITUACAO_INATIVAVEL = 100;
+
+// Verificar CPF com exceção do próprio usuário (ao alterar)
+const VERIFICAR_CPF_EDICAO = -99;
+// Verificar EMAIL com exceção do próprio usuário (ao alterar)
+const VERIFICAR_EMAIL_EDICAO = -98;
 
 // FLAG ALOCAMENTO
 const SITUACAO_EQUIPAMENTO_ALOCADO = 1;
@@ -52,3 +59,23 @@ const ESTADO_TELA_ALTERAR = 'Alterar';
 
 // Chamado
 const ABRIR_CHAMADO = 'AbrirChamado';
+const ATENDER_CHAMADO = 'AtenderChamado';
+const FINALIZAR_CHAMADO = 'FinalizarChamado';
+
+// Cadastrar Setor
+//FUNÇÕES SETOR
+const CADASTRAR_SETOR = "CadastrarSetor";
+const ALTERAR_SETOR = "AlterarSetor";
+const EXCLUIR_SETOR = "ExcluirSetor";
+
+// ---------------
+// FLAG SITUACAO CHAMADO
+const SITUACAO_CHAMADO_AGUARDANDO_ATENDIMENTO = 1;
+const SITUACAO_CHAMADO_EM_ATENDIMENTO = 2;
+const SITUACAO_CHAMADO_FINALIZADO = 3;
+
+// CHAVE SECRETA JWT
+const SECRET = "turmaavancado20252026";
+
+// BLINDAGEM DO TOKEN
+const NAO_AUTORIZADO = -1000;

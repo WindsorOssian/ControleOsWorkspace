@@ -47,7 +47,7 @@ include_once dirname(__DIR__, 3) . '/vendor/autoload.php';
 
                     </div>
                     <div class="card-body"> <!-- Essa tag organiza melhor o conteúdo da página -->
-                        <form method="post" action="consultar_equipamento.php">
+                        <form method="post" action="pdf_equipamento.php"><!-- Cria o formulário que envia os dados para a página pdf_equipamento.php, já que não mal usamos a action e tudo está sendo envia via POST -->
                         <input type="hidden" value="tela_excluir" id="tela">
 
                             <div class="form-group"> <!-- Separa o input do botão, adiciona um espaço entre eles -->
@@ -74,8 +74,12 @@ include_once dirname(__DIR__, 3) . '/vendor/autoload.php';
                                     <br>
 
                                 </div>
-                                <button class="btn-btn-botaoazul" name="btn_cadastrar">Buscar</button>
+                                <!-- <button class="btn-btn-botaoazul" name="btn_cadastrar">Buscar</button> Percebi que esse botão é inútil aqui-->
+                                 
                             </div>
+                            <center>
+                                <button class="btn-btn-botaoazul" name="btn_pdf">Gerar PDF</button><!-- Se não colocar nada no type, o padrão é submit de qualquer forma baixa o PDF -->
+                            </center>
                         </form>
 
                     </div>
@@ -149,6 +153,8 @@ include_once dirname(__DIR__, 3) . '/vendor/autoload.php';
         CarregarTipos();
         CarregarModelos();
         FiltrarEquipamentos();
+        ativarEnterParaProximoCampo();
+        BloquearDataFutura();
     </script>
 
 

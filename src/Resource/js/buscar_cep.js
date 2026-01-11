@@ -23,6 +23,21 @@ function meuCallback(conteudo) {
         document.getElementById('cidade').value = (conteudo.localidade);
         document.getElementById('estado').value = (conteudo.uf);
         habilitarCampos(true);
+        
+
+        // 🔹 VALIDAÇÃO DA RUA
+        validarRua($('#rua'));
+        // 🔹 VALIDAÇÃO DO BAIRRO
+        validarBairro($('#bairro'));
+        // 🔹 VALIDAÇÃO DA CIDADE
+        validarCidade($('#cidade'));
+        // 🔹 VALIDAÇÃO DO ESTADO
+        validarEstado($('#estado'));
+
+        habilitarCampos(true);
+
+
+
 
     } //end if.
     else {

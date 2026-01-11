@@ -98,9 +98,10 @@ function Excluir(){ // Não precisa do FormID
             id_excluir: id
         },
         success: function(ret){
+       
             MostrarMensagem(ret);
             ConsultarModelo();
-            FecharModal("modal-excluir"); 
+            FecharModal("modal-excluir");
 
         }
 

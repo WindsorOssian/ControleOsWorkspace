@@ -19,22 +19,22 @@ class SetorMODEL extends Conexao // Serve para possuir as funções da Conexão 
     }
 
 
-    // public function CadastrarTipoEquipamentoMODEL(TipoVO $vo)
-    // {
+    public function CadastrarSetorMODEL(SetorVO $vo)
+    {
+        $sql = $this->conexao->prepare(SETOR_SQL::INSERIR_SETOR());
 
-    //     $sql = $this->conexao->prepare(TIPO_EQUIPAMENTO_SQL::INSERIR_TIPO_EQUIPAMENTO());
+        $sql->bindValue(1, $vo->getNomeSetor());
 
-    //     $sql->bindValue(1, $vo->getNomeTipo());
+        try {
+            $sql->execute();
+            return 1;
+        } catch (Exception $ex) {
+            $vo->setErroTecnico($ex->getMessage()); // Setando o erro na $vo
+            parent::GravarErroLog($vo);
+            return -1;
+        }
 
-    //     try {
-    //         $sql->execute();
-    //         return 1;
-    //     } catch (Exception $ex) {
-    //         $vo->setErroTecnico($ex->getMessage()); // Setando o erro na $vo
-    //         parent::GravarErroLog($vo);
-    //         return -1;
-    //     }
-    // }
+    }
 
 
     public function ConsultarSetorMODEL()
@@ -45,44 +45,41 @@ class SetorMODEL extends Conexao // Serve para possuir as funções da Conexão 
     }
 
 
-    // public function AlterarTipoEquipamentoMODEL(TipoVO $vo)
-    // {
+    public function AlterarSetorMODEL(SetorVO $vo): int
+    {
 
-    //     $sql = $this->conexao->prepare(TIPO_EQUIPAMENTO_SQL::ALTERAR_TIPO_EQUIPAMENTO());
+        $sql = $this->conexao->prepare(SETOR_SQL::ALTERAR_SETOR());
+        $i = 1;
 
-    //     // Vamo supor que errou a ordem dos bindValue em relação aos ?
-    //     // Realiza tipo um loop
-
-    //     $i = 1;
-
-    //     $sql->bindValue($i++, $vo->getNomeTipo());
-    //     $sql->bindValue($i++, $vo->getId());
-
-    //     try {
-    //         $sql->execute();
-    //         return 1;
-    //     } catch (Exception $ex) {
-    //         echo $ex->getMessage();
-    //         return -1;
-    //     }
-    // }
+        $sql->bindValue($i++, $vo->getNomeSetor());
+        $sql->bindValue($i++, $vo->getId());
+        try {
+            $sql->execute();
+            return 1;
+        } catch (Exception $ex) {
+            $vo->setErroTecnico($ex->getMessage());
+            parent::GravarErroLog($vo);
+            //echo $ex->getMessage();
+            
+            return -1;
+        }
+    }
 
 
-    // public function ExcluirTipoEquipamentoMODEL(TipoVO $vo) // No parâmetro vai o objeto inteiro
-    // {
-    //     $sql = $this->conexao->prepare(TIPO_EQUIPAMENTO_SQL::EXCLUIR_TIPO_EQUIPAMENTO());
+    public function ExcluirSetorMODEL(SetorVO $vo)
+    {
 
-    //     $sql->bindValue(1, $vo->getId());
-
-    //     try {
-    //         $sql->execute();
-    //         return 1;
-    //     } catch (Exception $ex){
-    //         echo $ex->getMessage();
-    //         return -1;
-    //     }
-    // }
-
+        $sql = $this->conexao->prepare(SETOR_SQL::EXLUIR_SETOR());
+        $sql->bindValue(1, $vo->getId());
+        try {
+            $sql->execute();
+            return 1;
+        } catch (Exception $ex) {
+            $vo->setErroTecnico($ex->getMessage());
+            parent::GravarErroLog($vo);
+            return -1;
+        }
+    }
 
 
 }

@@ -49,11 +49,11 @@ include_once dirname(__DIR__, 2) . '/Resource/dataview/setor_dataview.php';
                             <div class="form-group">
 
                                 <label>Nome do tipo</label>
-                                <input type="text" class="form-control obg" placeholder="Digite aqui..." name="nomesetor" id="nomesetor">
+                                <input maxlength="30" type="text" class="form-control obg" placeholder="Digite aqui..." name="nome_setor" id="nome_setor">
 
                             </div>
 
-                            <button onclick="return NotificarCampos('formCAD')" class="btn btn-success" name="btn_cadastrar">Gravar</button>
+                            <button type="button"  onclick="GravarSetor('formCAD')" class="btn btn-success" name="btn_cadastrar" id="btn_cadastrar">Gravar</button>
                             <!-- o return no button impede ir para o servidor -->
                         </form>
 
@@ -75,8 +75,8 @@ include_once dirname(__DIR__, 2) . '/Resource/dataview/setor_dataview.php';
 
 
                                             <div class="card-body table-responsive p-0">
-                                                <table class="table table-hover table-bordered table-striped"> <!-- Configura a tabela, altera as cores das linhas (Cinza e outra Branca) e configura para escurecer mais quando passar o mouse em cima da linha-->
-                                                    <thead>
+                                                <table id="tableResult" class="table table-hover table-bordered table-striped"> <!-- Configura a tabela, altera as cores das linhas (Cinza e outra Branca) e configura para escurecer mais quando passar o mouse em cima da linha-->
+                                                    <!-- <thead>
                                                         <tr>
                                                             <th>Setores</th>
                                                             <th>Ação</th>
@@ -95,7 +95,7 @@ include_once dirname(__DIR__, 2) . '/Resource/dataview/setor_dataview.php';
 
                                                             </tr>
                                                         
-                                                    </tbody>
+                                                    </tbody> -->
                                                 </table>
                                             </div>
                                             <!-- /.card-body -->
@@ -114,15 +114,21 @@ include_once dirname(__DIR__, 2) . '/Resource/dataview/setor_dataview.php';
 
             </section>
             <!-- /.content -->
+            <form id="formAlt" method="post" action="gerenciar_setor.php">
+
+                <?php include_once 'modais/alterar-setor.php' ?>
+                <?php include_once 'modais/excluir.php' ?>
+
+            </form>
         </div>
         <!-- /.content-wrapper -->
-
         <?php include_once PATH . 'Template/_includes/_footer.php'; ?>
+        
        
         <!-- Control Sidebar -->
-        <aside class="control-sidebar control-sidebar-dark">
+        <!-- <aside class="control-sidebar control-sidebar-dark"> -->
             <!-- Control sidebar content goes here -->
-        </aside>
+        <!-- </aside> -->
         <!-- /.control-sidebar -->
     </div>
     <!-- ./wrapper -->
@@ -131,6 +137,11 @@ include_once dirname(__DIR__, 2) . '/Resource/dataview/setor_dataview.php';
     include_once PATH . 'Template/_includes/_scripts.php';
     include_once PATH . 'Template/_includes/_msg.php';
     ?>
+
+    <script src="../../Resource/ajax/setor_ajax.js"></script>
+    <script>
+        ConsultarSetor();
+    </script>
 
 </body>
 

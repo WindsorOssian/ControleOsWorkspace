@@ -23,6 +23,8 @@ function FecharModal(nome_modal) {
 }
 
 function NotificarCampos(formID) {
+    // console.log("FormID recebido =", formID);
+
     let ret = true;
 
     // Usar o for it no Js utilizando o Jquery   Seria- "Hasteg" + FormId + "Input,"    each do foreach
@@ -177,11 +179,11 @@ function CarregarCamposUsuario(tipo) {
 // }
 
 function validarCpf(cpf) {
-
+    let result = true; // Precisamos deixar inicializado como true
     if (cpf != "") {
 
         cpf = cpf.replace(/\D/g, '');
-        let result = true;
+        
         if (cpf.toString().length != 11 || /^(\d)\1{10}$/.test(cpf)) {
             result = false;
         }
@@ -203,6 +205,9 @@ function validarCpf(cpf) {
             $("#cpf").val('');
         }
     }
+    // Só vai ser false se tiver uma irregularidade no cpf
+    return result; // Serve para evitar verificar se o cpf está copiado no banco de dados, porque aqui ja vemos se ele é valido ou não
+    // Precisa da resposta dessa função para verificar se o cpf está copiado no banco de dados evitando uma requisição desnecessária
 }
 
 function validarEmail(email) {
@@ -281,4 +286,267 @@ function ativarEnterParaProximoCampo(selector = 'input, select, textarea') {
         });
     });
 }
+
+// Bloquear datas futuras no campo de data de descarte
+function BloquearDataFutura() {
+    let hoje = new Date().toISOString().split("T")[0];
+
+    // Impede datas futuras
+    document.getElementById("data_descarte").setAttribute("max", hoje);
+
+    // (Opcional) já coloca a data atual
+    document.getElementById("data_descarte").value = hoje;
+}
+
+
+// Validação do campo Nome para impedir números e caracteres especiais
+function validarNome(nome_input) {
+    let nome = nome_input.val();
+    let result = true;
+    let erro_code = 0;
+
+    if (nome !== "") {
+
+        // 1. CHECAGEM ESPECÍFICA: NÚMEROS (-10)
+        // Se a string CONTÉM qualquer dígito, ele retorna -10
+        if (/\d/.test(nome)) { 
+            result = false;
+            erro_code = -10; 
+        }
+
+        // 2. CHECAGEM GENÉRICA: CARACTERES INVÁLIDOS (-11)
+        // Só checamos se não encontrou números (result ainda é true)
+        // E se a string NÃO CORRESPONDE ao padrão de NOME VÁLIDO (letras, espaços, acentos).
+        else if (!/^[a-zA-Z\s'À-ÿ]+$/.test(nome)) { 
+            result = false;
+            erro_code = -11;
+        }
+
+        if (!result) {
+            MostrarMensagem(erro_code); 
+            nome_input.val('');    
+            nome_input.focus();    
+        }
+    }
+    return result; 
+}
+
+
+//----------------------------------------------------------------------
+// Validação do campo Cidade para impedir números e caracteres especiais
+function validarCidade(cidade_input) {
+    let cidade = cidade_input.val();
+    let result = true;
+    let erro_code = 0;
+
+    if (cidade !== "") {
+
+        // 1. CHECAGEM ESPECÍFICA: NÚMEROS (-13)
+        // Se a string CONTÉM qualquer dígito, retorna erro
+        if (/\d/.test(cidade)) { 
+            result = false;
+            erro_code = -13; 
+        }
+
+        // 2. CHECAGEM GENÉRICA: CARACTERES INVÁLIDOS (-14)
+        // Apenas letras, espaços e acentos são permitidos
+        else if (!/^[A-Za-zÀ-ÿ\s]+$/.test(cidade)) { 
+            result = false;
+            erro_code = -14;
+        }
+
+        if (!result) {
+            MostrarMensagem(erro_code);
+            cidade_input.val('');
+            cidade_input.focus();
+        }
+    }
+    return result;
+}
+
+
+//----------------------------------------------------------------------
+// Validação do campo Estado para impedir números e caracteres especiais
+function validarEstado(estado_input) {
+    let estado = estado_input.val();
+    let result = true;
+    let erro_code = 0;
+
+    if (estado !== "") {
+
+        // 1. CHECAGEM ESPECÍFICA: NÚMEROS (-15)
+        if (/\d/.test(estado)) {
+            result = false;
+            erro_code = -15;
+        }
+
+        // 2. CHECAGEM GENÉRICA: CARACTERES INVÁLIDOS (-16)
+        else if (!/^[A-Za-zÀ-ÿ\s]+$/.test(estado)) {
+            result = false;
+            erro_code = -16;
+        }
+
+        if (!result) {
+            MostrarMensagem(erro_code);
+            estado_input.val('');
+            estado_input.focus();
+        }
+    }
+    return result;
+}
+
+
+// -----------------------------------------------------------
+// Validação do campo Bairro para impedir caracteres especiais
+function validarBairro(bairro_input) {
+    let bairro = bairro_input.val().trim();
+    let result = true;
+    let erro_code = 0;
+
+    if (bairro !== "") {
+
+       /*
+         * Permitido:
+         * Letras (com acento)
+         * Números
+         * Espaços
+         * - . / ( ) ' º ª
+         */
+        const regexBairro = /^[A-Za-zÀ-ÿ0-9\s\-\.\/\(\)'ºª]+$/;
+
+        if (!regexBairro.test(bairro)) {
+            result = false;
+            erro_code = -17;
+        }
+
+
+
+        if (!result) {
+            MostrarMensagem(erro_code);
+            bairro_input.val('');
+            bairro_input.focus();
+        }
+    }
+    return result;
+}
+
+
+// -----------------------------------------------------------
+// Validação do campo Rua para impedir caracteres inválidos
+function validarRua(rua_input) {
+    let rua = rua_input.val().trim();
+    let result = true;
+    let erro_code = 0;
+
+    if (rua !== "") {
+
+        /*
+         * Permitido:
+         * Letras (com acento)
+         * Números
+         * Espaços
+         * - . / ( ) ' º ª
+         */
+        const regexRua = /^[A-Za-zÀ-ÿ0-9\s\-\.\/\(\)'ºª]+$/;
+
+        if (!regexRua.test(rua)) {
+            result = false;
+            erro_code = -18;
+        }
+
+        if (!result) {
+            MostrarMensagem(erro_code);
+            rua_input.val('');
+            rua_input.focus();
+        }
+    }
+
+    return result;
+}
+
+
+
+
+
+
+
+
+
+
+
+// -----------------------------------------------------------
+// Olho para senha e repetir senha
+function ativarToggleSenha() {
+
+    document.querySelectorAll('[data-toggle-password]').forEach(wrapper => {
+
+        const inputId = wrapper.getAttribute('data-toggle-password');
+        const input = document.getElementById(inputId);
+
+        if (!input) return;
+
+        wrapper.addEventListener('click', function () {
+
+            const icon = this.querySelector('i');
+
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+
+        });
+    });
+
+}
+
+
+// para mudar a senha adm
+function MostrarElemento(id, mostrar) {
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    if (mostrar) {
+        el.classList.remove("d-none");
+    } else {
+        el.classList.add("d-none");
+    }
+}
+
+
+
+
+// ------------------------------- 
+// para permitir o proprio email e impedir duplicado
+// =======================================================
+// Validação de e-mail (EDIÇÃO)
+// =======================================================
+function validarEmailEdicao(email) {
+
+    let re = /\S+@\S+\.\S+/;
+    let retorno = true;
+
+    // Se não for válido
+    if (!re.test(email)) {
+        $("#email").val('');
+        MostrarMensagem(-5); // email inválido
+        retorno = false;
+    }
+
+    return retorno;
+}
+
+
+
+
+
+
+
+
+
+
 

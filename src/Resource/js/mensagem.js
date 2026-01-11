@@ -22,6 +22,34 @@ function MostrarMensagem(ret) {
         toastr.info('Nenhum resultado encontrado.');
     } else if (ret == -8) {
         toastr.error('Usuário não encontrado!');
+    } else if (ret == -9) {
+        toastr.error('CPF já cadastrado.');
+    } else if (ret == -10) {
+        toastr.error('O nome não pode conter números.');
+    } else if (ret == -11) {
+        toastr.error('O nome contém caracteres inválidos.');
+    } else if (ret == -12) {
+        toastr.error('O usuário não pode alterar o próprio status.');
+    } else if (ret == -13) {
+        toastr.error('O nome da Cidade não pode conter números.');
+    } else if (ret == -14) {
+        toastr.error('O nome da Cidade não pode conter caracteres especiais.');
+    } else if (ret == -15) {
+        toastr.error('O nome do Estado não pode conter números.');
+    } else if (ret == -16) {
+        toastr.error('O nome do Estado não pode conter caracteres especiais.');
+    } else if (ret == -17) {
+        toastr.error('O nome do Bairro não pode conter caracteres especiais.');
+    } else if (ret == -18) {
+        toastr.error('O nome da Rua não pode conter caracteres especiais.');
+    } else if (ret == -19) {
+        toastr.error('Senha incorreta.');
+    } else if (ret == -20) {
+        toastr.warning('Preencher a senha com no mínimo 6 caracteres.');
+    } else if (ret == -21) {
+        toastr.warning('A NOVA SENHA e REPETIR SENHA não conferem!');
+    } else if (ret == -22) {
+        toastr.warning('A nova senha não pode ser igual à senha atual.');
     }
 
 
